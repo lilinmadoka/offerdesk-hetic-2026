@@ -53,8 +53,9 @@ Timing excludes file collection and model wait, tasks are fictional and paired b
 
 ## Try the demo for free
 
-- **Zero-install browser demo (fastest for judges):** Open `Offerdesk-Interactive-Demo.html` directly in any browser — 100% offline, featuring a 10-second Before vs. After comparison, 5 interactive 3-step wholesale order scenarios, and a standalone own-order calculator.
-- **Full local Python app:** Extract `Offerdesk-v30.zip`, use Python 3.10 or newer, and run `python3 app.py` in the `Offerdesk` folder. Visit [the pricing example](http://127.0.0.1:8765/#pitch) and [the inventory example](http://127.0.0.1:8765/#scenarios). Saved model output makes the walkthrough available without registration, credentials, or API credits.
+- **Live interactive browser demo (fastest for judges):** Visit [https://lilinmadoka.github.io/offerdesk-hetic-2026/](https://lilinmadoka.github.io/offerdesk-hetic-2026/) (or open `Offerdesk-Interactive-Demo.html` offline in any browser) — zero install, zero network calls, featuring a 10-second Before vs. After comparison, 5 interactive 3-step wholesale order scenarios, and a standalone own-order calculator.
+- **Public GitHub repository & audit artifacts:** [https://github.com/lilinmadoka/offerdesk-hetic-2026](https://github.com/lilinmadoka/offerdesk-hetic-2026) (live blind evaluation audit: [Offerdesk-blind.html](https://lilinmadoka.github.io/offerdesk-hetic-2026/Offerdesk-blind.html)).
+- **Full local Python app:** Clone the repo (or extract `Offerdesk-v30.zip`), use Python 3.10 or newer, and run `python3 app.py` in `app/` (or `Offerdesk/`). Visit [the pricing example](http://127.0.0.1:8765/#pitch) and [the inventory example](http://127.0.0.1:8765/#scenarios). Saved model output makes the walkthrough available without registration, credentials, or API credits.
 
 ## AI disclosure
 
