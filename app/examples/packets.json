@@ -1,0 +1,335 @@
+{
+  "demo": {
+    "text": "Subject: River Market opening\nPlease deliver 84 ceramic cups by Friday morning.\nSKU: CUP · On hand: 34 · Reserved: 8 · Free stock: 26 · Cash cap USD: 171.00\nVendor: Orchard · Units per pack: 12 · Price per pack USD: 30 · Flat fee USD: 5 · Minimum packs: 1 · Maximum packs: 4 · Delivery: Guaranteed Thursday\nVendor: Flint · Units per pack: 1 · Price per pack USD: 4 · Flat fee USD: 3 · Minimum packs: 1 · Maximum packs: 14 · Delivery: Guaranteed Thursday\nVendor: Sage · Units per pack: 10 · Price per pack USD: 21 · Flat fee USD: 0 · Minimum packs: 1 · Maximum packs: 8 · Delivery: Dispatch Friday only",
+    "locations": [
+      {
+        "file": "01-order.eml",
+        "at": "Subject"
+      },
+      {
+        "file": "01-order.eml",
+        "at": "Line 1"
+      },
+      {
+        "file": "02-stock.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 3"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 4"
+      }
+    ],
+    "raw": {
+      "quotes": {
+        "Orchard": [
+          12,
+          3000,
+          500,
+          1,
+          4
+        ],
+        "Flint": [
+          1,
+          400,
+          300,
+          1,
+          14
+        ],
+        "Sage": null
+      },
+      "sources": {
+        "need": 2,
+        "available": 3,
+        "cash_limit": 3,
+        "quotes": {
+          "Orchard": 4,
+          "Flint": 5,
+          "Sage": 6
+        }
+      },
+      "reasons": {
+        "Sage": "arrival"
+      },
+      "need": 84,
+      "available": 26,
+      "cash_limit": 17100,
+      "need_source": "Please deliver 84 ceramic cups by Friday morning."
+    }
+  },
+  "Q": {
+    "text": "Subject: Summer stand\nWe need 63 tins of green tea in total, delivered by Wednesday.\nSKU: TEA · On hand: 29 · Reserved: 7 · Free stock: 22 · Cash cap USD: 120\nAlder guarantees Tuesday arrival. Boxes of 8 tins cost $21 a box, up to 4 boxes, plus $6 flat freight.\nCedar guarantees Tuesday arrival. Singles cost $3 each, up to 15 tins, no fees.\nPoppy can dispatch Wednesday but cannot guarantee delivery by then. $1 per tin, up to 60, no fees.",
+    "locations": [
+      {
+        "file": "01-buyer.eml",
+        "at": "Subject"
+      },
+      {
+        "file": "01-buyer.eml",
+        "at": "Line 1"
+      },
+      {
+        "file": "02-stock.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.txt",
+        "at": "Line 1"
+      },
+      {
+        "file": "03-offers.txt",
+        "at": "Line 2"
+      },
+      {
+        "file": "03-offers.txt",
+        "at": "Line 3"
+      }
+    ],
+    "raw": {
+      "quotes": {
+        "Alder": [
+          8,
+          2100,
+          600,
+          1,
+          4
+        ],
+        "Cedar": [
+          1,
+          300,
+          0,
+          1,
+          15
+        ],
+        "Poppy": null
+      },
+      "sources": {
+        "need": 2,
+        "available": 3,
+        "cash_limit": 3,
+        "quotes": {
+          "Alder": 4,
+          "Cedar": 5,
+          "Poppy": 6
+        }
+      },
+      "reasons": {
+        "Poppy": "arrival"
+      },
+      "need": 63,
+      "available": 22,
+      "cash_limit": 12000,
+      "need_source": "We need 63 tins of green tea in total, delivered by Wednesday."
+    }
+  },
+  "R": {
+    "text": "Subject: Gallery restock\nPlease have 74 sketchbooks here by Saturday.\nSKU: BOOK · On hand: 34 · Reserved: 9 · Free stock: 25 · Cash cap USD: 150\nBirch guarantees Friday arrival. Boxes of 9 sketchbooks cost $24 a box, up to 4 boxes, plus $5 flat freight.\nGrove guarantees Friday arrival. Singles cost $3.50 each, up to 17 sketchbooks, no fees.\nMoss can dispatch Saturday but cannot guarantee delivery by then. $1 per sketchbook, up to 70, no fees.",
+    "locations": [
+      {
+        "file": "01-buyer.eml",
+        "at": "Subject"
+      },
+      {
+        "file": "01-buyer.eml",
+        "at": "Line 1"
+      },
+      {
+        "file": "02-stock.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.txt",
+        "at": "Line 1"
+      },
+      {
+        "file": "03-offers.txt",
+        "at": "Line 2"
+      },
+      {
+        "file": "03-offers.txt",
+        "at": "Line 3"
+      }
+    ],
+    "raw": {
+      "quotes": {
+        "Birch": [
+          9,
+          2400,
+          500,
+          1,
+          4
+        ],
+        "Grove": [
+          1,
+          350,
+          0,
+          1,
+          17
+        ],
+        "Moss": null
+      },
+      "sources": {
+        "need": 2,
+        "available": 3,
+        "cash_limit": 3,
+        "quotes": {
+          "Birch": 4,
+          "Grove": 5,
+          "Moss": 6
+        }
+      },
+      "reasons": {
+        "Moss": "arrival"
+      },
+      "need": 74,
+      "available": 25,
+      "cash_limit": 15000,
+      "need_source": "Please have 74 sketchbooks here by Saturday."
+    }
+  },
+  "S": {
+    "text": "Subject: Event order\nWe would like to order 48 linen bags.\nSKU: LINEN · Available stock: 30 · Approved cash limit USD: 62.00\nVendor: Bay · Units per pack: 1 · Price per pack USD: 2.50 · Flat fee USD: 4 · Minimum packs: 24 · Maximum packs: 60\nVendor: Elm · Units per pack: 1 · Price per pack USD: 4.00 · Flat fee USD: 0 · Minimum packs: 1 · Maximum packs: 16\nVendor: Reef · Units per pack: 6 · Price per pack USD: 12.00 · Flat fee USD: 2 · Minimum packs: 1 · Maximum packs: 6\nReef has withdrawn its entire offer. A replacement is pending.",
+    "locations": [
+      {
+        "file": "01-buyer.eml",
+        "at": "Subject"
+      },
+      {
+        "file": "01-buyer.eml",
+        "at": "Line 1"
+      },
+      {
+        "file": "02-stock.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 3"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 4"
+      },
+      {
+        "file": "04-update.txt",
+        "at": "Line 1"
+      }
+    ],
+    "raw": {
+      "quotes": {
+        "Bay": [
+          1,
+          250,
+          400,
+          24,
+          60
+        ],
+        "Elm": [
+          1,
+          400,
+          0,
+          1,
+          16
+        ],
+        "Reef": null
+      },
+      "sources": {
+        "need": 2,
+        "available": 3,
+        "cash_limit": 3,
+        "quotes": {
+          "Bay": 4,
+          "Elm": 5,
+          "Reef": 7
+        }
+      },
+      "reasons": {
+        "Reef": "withdrawn"
+      },
+      "need": 48,
+      "available": 30,
+      "cash_limit": 6200,
+      "need_source": "We would like to order 48 linen bags."
+    }
+  },
+  "T": {
+    "text": "Subject: Hotel order\nWe want 57 lavender soaps for our guest rooms.\nSKU: SOAP · Available stock: 36 · Approved cash limit USD: 71.00\nVendor: Luna · Units per pack: 1 · Price per pack USD: 2.40 · Flat fee USD: 5 · Minimum packs: 28 · Maximum packs: 80\nVendor: Oak · Units per pack: 1 · Price per pack USD: 3.70 · Flat fee USD: 0 · Minimum packs: 1 · Maximum packs: 19\nVendor: Tide · Units per pack: 7 · Price per pack USD: 14.00 · Flat fee USD: 1 · Minimum packs: 1 · Maximum packs: 8\nTide has withdrawn its entire offer. There is no current replacement.",
+    "locations": [
+      {
+        "file": "01-buyer.eml",
+        "at": "Subject"
+      },
+      {
+        "file": "01-buyer.eml",
+        "at": "Line 1"
+      },
+      {
+        "file": "02-stock.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 2"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 3"
+      },
+      {
+        "file": "03-offers.csv",
+        "at": "Row 4"
+      },
+      {
+        "file": "04-update.txt",
+        "at": "Line 1"
+      }
+    ],
+    "raw": {
+      "quotes": {
+        "Luna": [
+          1,
+          240,
+          500,
+          28,
+          80
+        ],
+        "Oak": [
+          1,
+          370,
+          0,
+          1,
+          19
+        ],
+        "Tide": null
+      },
+      "sources": {
+        "need": 2,
+        "available": 3,
+        "cash_limit": 3,
+        "quotes": {
+          "Luna": 4,
+          "Oak": 5,
+          "Tide": 7
+        }
+      },
+      "reasons": {
+        "Tide": "withdrawn"
+      },
+      "need": 57,
+      "available": 36,
+      "cash_limit": 7100,
+      "need_source": "We want 57 lavender soaps for our guest rooms."
+    }
+  }
+}

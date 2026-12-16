@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offerdesk — Order Verification Agent for Small Wholesale Founders</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --soft:#f8fafc;
+  --soft-2:#f1f5f9;
+  --ink:#0f172a;
+  --ink-2:#334155;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --line-strong:#cbd5e1;
+  --accent:#1d4ed8;
+  --accent-hover:#1e40af;
+  --accent-soft:#eff6ff;
+  --accent-border:#bfdbfe;
+  --navy:#0f172a;
+  --navy-2:#1e293b;
+  --navy-line:#334155;
+  --ok-bg:#ecfdf5;
+  --ok-ink:#047857;
+  --ok-border:#a7f3d0;
+  --warn-bg:#fffbeb;
+  --warn-ink:#b45309;
+  --warn-border:#fde68a;
+  --bad-bg:#fef2f2;
+  --bad-ink:#b91c1c;
+  --bad-border:#fecaca;
+  --radius:14px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.05);
+  --shadow-md:0 10px 28px -8px rgba(15,23,42,.10);
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:15px/1.58 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.ico{
+  width:15px;
+  height:15px;
+  flex:none;
+  display:inline-block;
+  vertical-align:-2px;
+}
+header{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.headerInner{
+  width:min(1120px,93%);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:10px 0;
+  flex-wrap:wrap;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:-.03em;
+  color:var(--navy);
+}
+.brandMark{
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  background:var(--navy);
+  color:#fff;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.topNav{
+  display:flex;
+  background:var(--soft-2);
+  padding:3px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  gap:3px;
+}
+.navTab{
+  border:0;
+  background:transparent;
+  color:var(--muted);
+  padding:7px 14px;
+  border-radius:7px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .14s ease;
+  white-space:nowrap;
+}
+.navTab:hover{color:var(--ink)}
+.navTab.active{
+  background:#fff;
+  color:var(--navy);
+  box-shadow:0 1px 3px rgba(15,23,42,.10);
+}
+.pillTag{
+  font-size:12px;
+  font-weight:600;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid var(--accent-border);
+  padding:4px 10px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+main{
+  width:min(1100px,93%);
+  margin:0 auto;
+  padding:18px 0 46px;
+}
+[hidden]{display:none!important}
+
+/* Buttons */
+.btnPrimary{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:0;
+  border-radius:9px;
+  background:var(--accent);
+  color:#fff;
+  padding:11px 20px;
+  font-size:14px;
+  font-weight:650;
+  letter-spacing:-.01em;
+  cursor:pointer;
+  box-shadow:0 1px 2px rgba(29,78,216,.24);
+  transition:background .12s ease,transform .12s ease;
+}
+.btnPrimary:hover:not(:disabled){background:var(--accent-hover);transform:translateY(-1px)}
+.btnPrimary:disabled{opacity:.42;cursor:not-allowed}
+.btnGhost{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink-2);
+  padding:7px 13px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:border-color .12s ease,color .12s ease,background .12s ease;
+}
+.btnGhost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.btnLight{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border:1px solid rgba(191,219,254,.45);
+  border-radius:8px;
+  background:#ffffff;
+  color:var(--navy);
+  padding:9px 14px;
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  transition:background .12s ease,transform .12s ease;
+}
+.btnLight:hover{background:#eff6ff;transform:translateY(-1px)}
+
+/* ============ VIEW 1: BEFORE vs AFTER COMPARISON ============ */
+.hero{
+  text-align:center;
+  max-width:860px;
+  margin:0 auto 14px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:11.5px;
+  font-weight:700;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid var(--accent-border);
+  padding:3px 11px;
+  border-radius:999px;
+  margin-bottom:8px;
+}
+.hero h1{
+  margin:0 0 7px;
+  font-size:clamp(22px,2.6vw,30px);
+  font-weight:800;
+  line-height:1.22;
+  letter-spacing:-.03em;
+  color:var(--navy);
+  text-wrap:balance;
+}
+.hero p{
+  margin:0;
+  color:var(--muted);
+  font-size:14.5px;
+  line-height:1.56;
+}
+
+.pillRow{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.pillBtn{
+  border:1px solid var(--line-strong);
+  background:#fff;
+  color:var(--ink-2);
+  padding:7px 14px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .14s ease;
+}
+.pillBtn:hover{border-color:var(--navy);color:var(--navy)}
+.pillBtn.active{
+  background:var(--navy);
+  border-color:var(--navy);
+  color:#fff;
+}
+
+.vsGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:stretch;
+}
+.vsCard{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  box-shadow:var(--shadow-sm);
+}
+.vsCard.before{border-color:#e2e8f0;background:#ffffff}
+.vsCard.after{border-color:var(--accent-border);background:#ffffff;box-shadow:var(--shadow-md)}
+.vsHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.vsBadge{
+  font-size:11.5px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.vsBadge.bad{background:var(--bad-bg);color:var(--bad-ink);border:1px solid var(--bad-border)}
+.vsBadge.good{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border)}
+.vsCard h2{margin:0;font-size:16.5px;font-weight:750;letter-spacing:-.02em;color:var(--navy)}
+
+.miniInbox{
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px 13px;
+  display:grid;
+  gap:7px;
+  font-size:13px;
+}
+.miniInboxRow{display:grid;gap:2px}
+.miniInboxRow b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.miniInboxRow span{white-space:pre-line;color:var(--ink-2)}
+
+.pitfallList{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:8px;
+}
+.pitfallList li{
+  display:grid;
+  grid-template-columns:20px 1fr;
+  gap:8px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.pitIcon{
+  width:18px;
+  height:18px;
+  border-radius:999px;
+  background:var(--bad-bg);
+  color:var(--bad-ink);
+  border:1px solid var(--bad-border);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:11px;
+  font-weight:800;
+  margin-top:2px;
+}
+.vsFootNote{
+  margin-top:auto;
+  padding:9px 12px;
+  border-radius:9px;
+  background:var(--soft-2);
+  border:1px solid var(--line);
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.vsFootNote.pro{
+  background:var(--accent-soft);
+  border-color:var(--accent-border);
+  color:#1e3a8a;
+}
+
+.aiTimeline{
+  display:grid;
+  gap:9px;
+}
+.aiStage{
+  padding:11px 13px;
+  border-radius:10px;
+  background:var(--soft);
+  border:1px solid var(--line);
+}
+.aiStage b{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.01em;
+  color:var(--accent);
+  margin-bottom:4px;
+}
+.aiStage p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--ink);
+}
+.aiStage.verdict{
+  background:linear-gradient(155deg,#0b1220 0%,#162238 100%);
+  border-color:#1e293b;
+  color:#f8fafc;
+}
+.aiStage.verdict b{color:#93c5fd}
+.aiStage.verdict p{color:#f1f5f9}
+.guardStrip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.guardItem{
+  padding:9px 10px;
+  border-radius:9px;
+  background:var(--soft);
+  border:1px solid var(--line);
+}
+.guardItem strong{
+  display:block;
+  font-size:12.5px;
+  font-weight:750;
+  color:var(--navy);
+  margin-bottom:2px;
+}
+.guardItem span{
+  display:block;
+  font-size:11.5px;
+  line-height:1.38;
+  color:var(--muted);
+}
+.inlineLink{
+  color:var(--accent);
+  font-weight:700;
+  text-decoration:none;
+  border-bottom:1px solid var(--accent-border);
+}
+.inlineLink:hover{border-bottom-color:var(--accent)}
+
+/* Benchmark Proof Strip */
+.proofWrap{
+  margin-top:24px;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  box-shadow:var(--shadow-sm);
+}
+.proofHead{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.proofHead h3{margin:0;font-size:16px;font-weight:750;letter-spacing:-.015em;color:var(--navy)}
+.proofHead span{font-size:12.5px;color:var(--muted)}
+.proofGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.proofCard{
+  padding:15px 16px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:var(--soft);
+}
+.proofCard.win{
+  background:var(--accent-soft);
+  border:1.5px solid var(--accent-border);
+}
+.proofCard small{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.proofCard.win small{color:var(--accent)}
+.proofBig{
+  font-size:28px;
+  font-weight:800;
+  line-height:1.18;
+  margin:6px 0 5px;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+  color:var(--navy);
+}
+.proofCard.win .proofBig{color:#1e3a8a}
+.proofMeta{font-size:13px;color:var(--muted);line-height:1.52;margin:0}
+.proofCard.win .proofMeta{color:var(--ink-2)}
+.humanBar{
+  margin-top:14px;
+  padding:13px 15px;
+  border-radius:11px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px 18px;
+  flex-wrap:wrap;
+}
+.humanBarMain{
+  flex:1 1 380px;
+}
+.humanBarMain small{
+  display:block;
+  font-size:11.5px;
+  font-weight:750;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  color:var(--accent);
+  margin-bottom:3px;
+}
+.humanBarMain p{
+  margin:0;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.humanStats{
+  display:flex;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.humanStat{
+  min-width:96px;
+}
+.humanStat strong{
+  display:block;
+  font-size:20px;
+  font-weight:800;
+  line-height:1.15;
+  color:var(--navy);
+  font-variant-numeric:tabular-nums;
+}
+.humanStat span{
+  display:block;
+  font-size:11.5px;
+  color:var(--muted);
+}
+.trialNote{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  color:var(--muted);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* ============ VIEW 2: 3-STEP INTERACTIVE AGENT WIZARD ============ */
+.wizardStage{
+  max-width:880px;
+  margin:0 auto;
+}
+.caseStrip{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-bottom:16px;
+}
+.caseChip{
+  flex:none;
+  border:1px solid var(--line-strong);
+  background:#fff;
+  color:var(--ink-2);
+  padding:6px 13px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  transition:all .12s ease;
+}
+.caseChip:hover{border-color:var(--navy);color:var(--navy)}
+.caseChip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+.stepper{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin-bottom:18px;
+}
+.stepPill{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:10px 13px;
+  border-radius:11px;
+  border:1px solid var(--line);
+  background:#fff;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:650;
+  cursor:pointer;
+  text-align:left;
+  transition:all .12s ease;
+}
+.stepPill i{
+  width:22px;
+  height:22px;
+  border-radius:999px;
+  background:var(--soft-2);
+  color:var(--muted);
+  font-style:normal;
+  font-size:12px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.stepPill.active{
+  border-color:var(--accent);
+  background:var(--accent-soft);
+  color:var(--navy);
+}
+.stepPill.active i{background:var(--accent);color:#fff}
+.stepPill.done i{background:#dbeafe;color:var(--accent)}
+
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  box-shadow:var(--shadow-sm);
+}
+.storyBanner{
+  padding:12px 15px;
+  border-radius:10px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-left:3.5px solid var(--accent);
+  font-size:14px;
+  line-height:1.6;
+  color:var(--ink-2);
+  margin:0 0 16px;
+}
+.inboxGrid{
+  display:grid;
+  gap:11px;
+  margin-bottom:20px;
+}
+.msgCard{
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:13px 15px;
+  background:var(--soft);
+}
+.msgLabel{
+  font-size:11.5px;
+  font-weight:750;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:var(--accent);
+  margin-bottom:6px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.msgBody{
+  font-size:14px;
+  line-height:1.58;
+  white-space:pre-line;
+  color:var(--ink);
+}
+.vendorMsgList{display:grid;gap:8px}
+.vendorMsgItem{
+  padding:9px 12px;
+  border-radius:8px;
+  background:#fff;
+  border:1px solid var(--line);
+  font-size:13.5px;
+  line-height:1.52;
+}
+.vendorMsgItem strong{color:var(--navy);margin-right:7px}
+.vendorMsgItem span{white-space:pre-line;color:var(--ink-2)}
+
+.stepFooter{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:18px;
+  padding-top:15px;
+  border-top:1px solid var(--line);
+}
+.centerCta{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  padding-top:4px;
+}
+
+/* Step 2: AI Pipeline Reveal */
+.pipeStage{
+  margin-bottom:16px;
+  opacity:1;
+  transform:translateY(0);
+  transition:opacity .32s ease,transform .32s ease;
+}
+.pipeStage.entering{opacity:0;transform:translateY(8px)}
+.stageHead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.stageHead h3{
+  margin:0;
+  font-size:14.5px;
+  font-weight:750;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.stageNum{
+  width:21px;
+  height:21px;
+  border-radius:6px;
+  background:var(--navy);
+  color:#fff;
+  font-size:11.5px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.stageTag{
+  font-size:11.5px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:999px;
+  background:var(--accent-soft);
+  border:1px solid var(--accent-border);
+  color:var(--accent);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.stageHead .btnGhost{white-space:nowrap;flex-shrink:0}
+.extractGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+}
+.extractTile{
+  display:block;
+  width:100%;
+  text-align:left;
+  font-family:inherit;
+  color:inherit;
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  cursor:pointer;
+  transition:border-color .14s ease,background .14s ease;
+}
+.extractTile:hover,.extractTile:focus-visible{border-color:var(--accent);background:#fff;outline:none}
+.extractTile.active{border-color:var(--accent);background:#fff;box-shadow:0 0 0 2px rgba(29,78,216,.12)}
+.extractTile small{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.extractTile strong{display:block;font-size:20px;font-weight:800;line-height:1.28;margin:3px 0;color:var(--navy);font-variant-numeric:tabular-nums}
+.extractTile em{font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+.sourcePop{
+  margin-top:8px;
+  padding:9px 12px;
+  border-radius:8px;
+  background:var(--warn-bg);
+  border:1px solid var(--warn-border);
+  font-size:13px;
+  line-height:1.55;
+  color:#78350f;
+}
+.sourcePop mark{
+  background:#fde68a;
+  color:#451a03;
+  padding:1px 4px;
+  border-radius:4px;
+  font-weight:700;
+}
+
+.trapList{display:grid;gap:9px}
+.trapCard{
+  padding:12px 14px;
+  border-radius:10px;
+  background:var(--bad-bg);
+  border:1px solid var(--bad-border);
+}
+.trapCard.ok{
+  background:var(--ok-bg);
+  border-color:var(--ok-border);
+  color:var(--ok-ink);
+}
+.trapTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.trapName{font-weight:750;font-size:14px;color:var(--bad-ink)}
+.trapPill{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:#fff;border:1px solid var(--bad-border);color:var(--bad-ink)}
+.trapCard p{margin:0;font-size:13.5px;line-height:1.52;color:var(--ink-2)}
+.trapCard.ok p{color:var(--ok-ink)}
+
+/* Conflict stock comparison */
+.conflictGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+.conflictBox{
+  padding:12px 14px;
+  border-radius:10px;
+  border:1px solid var(--ok-border);
+  background:var(--ok-bg);
+}
+.conflictBox.stop{border-color:var(--warn-border);background:var(--warn-bg)}
+.conflictBox b{display:block;font-size:12.5px;color:var(--ok-ink)}
+.conflictBox.stop b{color:var(--warn-ink)}
+.conflictBox strong{display:block;font-size:22px;font-weight:800;margin:3px 0;font-variant-numeric:tabular-nums;color:var(--navy)}
+.conflictBox.stop strong{color:var(--warn-ink)}
+.conflictBox span{font-size:12.5px;color:var(--ink-2)}
+.limitBanner{
+  margin-top:10px;
+  padding:10px 13px;
+  border-radius:10px;
+  background:var(--soft);
+  border:1px solid var(--line-strong);
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--navy);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* Deep Midnight-Navy Verdict Card */
+.verdictCard{
+  background:linear-gradient(155deg,#0b1220 0%,#162238 100%);
+  color:#f8fafc;
+  border-radius:var(--radius);
+  padding:22px 24px;
+  border:1px solid #1e293b;
+  box-shadow:var(--shadow-md);
+}
+.verdictTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.vBadge{
+  font-size:12px;
+  font-weight:750;
+  padding:4px 11px;
+  border-radius:999px;
+}
+.vBadge.ok{background:#065f46;color:#d1fae5;border:1px solid rgba(52,211,153,.35)}
+.vBadge.warn{background:#92400e;color:#fef3c7;border:1px solid rgba(251,191,36,.35)}
+.vBadge.bad{background:#991b1b;color:#fee2e2;border:1px solid rgba(248,113,113,.35)}
+.vBadge.info{background:#1e3a8a;color:#dbeafe;border:1px solid rgba(147,197,253,.35)}
+.vHeadline{
+  margin:0 0 14px;
+  font-size:15px;
+  line-height:1.58;
+  color:#e2e8f0;
+  font-weight:500;
+}
+.vRiskRibbon{
+  margin:0 0 14px;
+  padding:10px 13px;
+  border-radius:9px;
+  background:rgba(245,158,11,.15);
+  border:1px solid rgba(251,191,36,.5);
+  color:#fef3c7;
+  font-size:13px;
+  line-height:1.52;
+}
+.kpiGrid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.kpiBox{
+  padding:12px 14px;
+  border-radius:10px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(148,163,184,.22);
+}
+.kpiBox small{display:block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:#94a3b8}
+.kpiBox strong{display:block;font-size:26px;font-weight:800;line-height:1.22;margin-top:3px;font-variant-numeric:tabular-nums;color:#ffffff}
+.kpiBox span{display:block;font-size:12px;color:#cbd5e1;margin-top:2px}
+.splitList{
+  border-top:1px solid var(--navy-line);
+  padding-top:11px;
+  display:grid;
+  gap:6px;
+  font-size:13.5px;
+}
+.splitRow{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  font-variant-numeric:tabular-nums;
+}
+.splitRow span{color:#cbd5e1}
+.splitRow strong{color:#ffffff;text-align:right}
+.vDetails{
+  margin-top:11px;
+  border-top:1px solid var(--navy-line);
+  padding-top:10px;
+}
+.vDetails summary{cursor:pointer;font-size:13px;font-weight:600;color:#93c5fd}
+.vDetailsBody{margin-top:9px;display:grid;gap:5px;font-size:13px}
+.vDetailsBody .total{border-top:1px solid var(--navy-line);margin-top:5px;padding-top:7px;font-weight:700}
+.vDetailsBody .total strong{color:#6ee7b7}
+.vDetailsBody .total.neg strong{color:#fca5a5}
+.vActionBox{
+  margin-top:14px;
+  padding:13px 15px;
+  border-radius:10px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(148,163,184,.24);
+  font-size:13.5px;
+  line-height:1.56;
+  color:#f1f5f9;
+}
+.vActionBox b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#93c5fd;margin-bottom:4px}
+.vActionBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* Step 3: Collapsed Tuner + Human Decision */
+.tunerToggle{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:13px 17px;
+  margin:14px 0;
+  border-radius:11px;
+  border:1px dashed var(--line-strong);
+  background:#fff;
+  color:var(--navy);
+  font-size:13.5px;
+  font-weight:650;
+  cursor:pointer;
+}
+.tunerToggle:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.tunerBody{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px 20px;
+  margin-bottom:16px;
+}
+.formGrid3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:11px;
+  margin-bottom:14px;
+}
+.fBox label{display:block;font-size:12px;font-weight:650;color:var(--muted);margin-bottom:5px}
+input[type=number],input[type=text],textarea{
+  width:100%;
+  border:1px solid var(--line-strong);
+  border-radius:8px;
+  padding:8px 10px;
+  font:inherit;
+  font-size:14px;
+  color:var(--ink);
+  background:#fff;
+  font-variant-numeric:tabular-nums;
+}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(29,78,216,.12)}
+input.invalid{border-color:var(--bad-ink);background:var(--bad-bg)}
+
+.vEditRow{
+  padding:11px 13px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  margin-bottom:9px;
+}
+.vEditRow.off{opacity:.72;background:var(--soft-2)}
+.vEditTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:8px;
+}
+.vEditTop label{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;cursor:pointer;color:var(--navy)}
+.vEditTop input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent)}
+.vEditFields{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:8px;
+}
+.vEditFields label span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px}
+.vEditFields input{padding:6px 8px;font-size:13.5px}
+.vEditWarn{
+  margin-top:8px;
+  padding:7px 10px;
+  border-radius:7px;
+  background:var(--warn-bg);
+  border:1px solid var(--warn-border);
+  color:var(--warn-ink);
+  font-size:12.5px;
+}
+
+.decisionCard{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 22px;
+  box-shadow:var(--shadow-sm);
+}
+.checkRow{
+  display:flex;
+  align-items:flex-start;
+  gap:9px;
+  font-size:13.5px;
+  line-height:1.5;
+  cursor:pointer;
+  margin:12px 0;
+  color:var(--ink);
+}
+.checkRow input{width:16px;height:16px;accent-color:var(--accent);margin-top:2px;flex:none}
+.choiceGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0 14px;
+}
+.choiceCard{
+  display:grid;
+  gap:3px;
+  text-align:left;
+  padding:12px 13px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  cursor:pointer;
+  transition:border-color .12s ease,background .12s ease;
+}
+.choiceCard strong{font-size:14px;color:var(--navy)}
+.choiceCard small{font-size:12px;color:var(--muted);line-height:1.4}
+.choiceCard:hover:not(:disabled){border-color:var(--accent)}
+.choiceCard.selected{border-color:var(--accent);background:var(--accent-soft)}
+.choiceCard.selected strong,.choiceCard.selected small{color:#1e3a8a}
+.choiceCard:disabled{opacity:.45;cursor:not-allowed;background:var(--soft-2)}
+
+.savedBox{
+  margin-top:12px;
+  padding:13px 15px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  background:var(--soft);
+  font-size:13px;
+  white-space:pre-wrap;
+  line-height:1.58;
+  color:var(--ink);
+}
+.savedBox:empty{display:none}
+
+/* ============ VIEW 3: STANDALONE CUSTOM CALCULATOR ============ */
+.customGrid{
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(320px,1fr);
+  gap:20px;
+  align-items:start;
+}
+
+footer{
+  margin-top:34px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+
+@media(max-width:860px){
+  .vsGrid,.proofGrid,.customGrid,.choiceGrid,.extractGrid,.conflictGrid{grid-template-columns:1fr}
+  .stepper{grid-template-columns:1fr}
+  .pillTag{display:none}
+  .vEditFields{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:600px){
+  .headerInner,main{width:94%}
+  .topNav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+  .navTab{padding:7px 4px;min-height:36px;font-size:11.5px;line-height:1.2;text-align:center;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+  .caseStrip{justify-content:flex-start;gap:6px}
+  .caseChip{padding:7px 10px;min-height:36px;font-size:12px}
+  .stageHead .btnGhost,.vEditTop .btnGhost,#cAddVendor{min-height:36px}
+  .panel,.vsCard,.decisionCard{padding:16px}
+  .formGrid3{grid-template-columns:1fr}
+  .vEditFields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpiGrid,.guardStrip{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="headerInner">
+    <div class="brand">
+      <span class="brandMark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 9 15 3 27 9 15 15Z M3 15 15 21 27 15 M3 21 15 27 27 21"/></svg>
+      </span>
+      Offerdesk
+    </div>
+    <nav class="topNav" aria-label="Primary navigation">
+      <button type="button" class="navTab active" data-view="compare">1. Before vs. After</button>
+      <button type="button" class="navTab" data-view="agent">2. Try the Agent</button>
+      <button type="button" class="navTab" data-view="custom">3. Own Order</button>
+    </nav>
+    <span class="pillTag">Offline Demo · Local Exact Solver</span>
+  </div>
+</header>
+
+<main>
+  <!-- =================================================================== -->
+  <!-- VIEW 1: BEFORE vs AFTER COMPARISON                                  -->
+  <!-- =================================================================== -->
+  <section id="viewCompare">
+    <div class="hero">
+      <span class="eyebrow">Order Verification Agent · 1–3 Person Product Studios &amp; Small Wholesalers</span>
+      <h1>Your supplier ships Friday. Your customer opens Friday&nbsp;morning.<br>Would you accept the order?</h1>
+      <p>Without an inventory system (ERP) or purchasing team, founders must reconcile shelf stock, supplier carton quotes, freight fees, and cash caps before replying to urgent B2B orders.</p>
+    </div>
+
+    <div class="pillRow" id="comparePills"></div>
+
+    <div class="vsGrid">
+      <!-- Without Agent -->
+      <article class="vsCard before">
+        <div class="vsHead">
+          <h2>Without Agent: Manual inbox &amp; calculator</h2>
+          <span class="vsBadge bad">High error risk</span>
+        </div>
+        <div class="miniInbox" id="cmpInbox"></div>
+        <div>
+          <div style="font-size:12.5px;font-weight:750;color:var(--bad-ink);margin-bottom:7px">3 costly traps easy to miss under deadline pressure:</div>
+          <ul class="pitfallList" id="cmpPitfalls"></ul>
+        </div>
+        <div class="vsFootNote" id="cmpManualTime"></div>
+      </article>
+
+      <!-- With Offerdesk Agent -->
+      <article class="vsCard after">
+        <div class="vsHead">
+          <h2>With Offerdesk Agent</h2>
+          <span class="vsBadge good">AI Extraction + Exact Solver</span>
+        </div>
+        <div class="aiTimeline">
+          <div class="aiStage">
+            <b>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              Step 1 · AI reads messy messages and catches hidden traps
+            </b>
+            <p id="cmpAiCaught"></p>
+          </div>
+          <div class="aiStage">
+            <b>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/></svg>
+              Step 2 · Local solver computes exact cent-level supplier split
+            </b>
+            <p id="cmpSolverPlan"></p>
+          </div>
+          <div class="aiStage verdict">
+            <b>
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Step 3 · Actionable recommendation — human founder makes the call
+            </b>
+            <p id="cmpAdvice"></p>
+          </div>
+        </div>
+        <div style="padding-top:2px">
+          <button type="button" class="btnPrimary" id="cmpTryBtn" style="width:100%;padding:12px 20px">Walk through this order live with Offerdesk →</button>
+        </div>
+        <div class="guardStrip" aria-label="Core safeguards">
+          <div class="guardItem"><strong>Zero missed traps</strong><span>Flags deadlines, withdrawals &amp; reserved stock</span></div>
+          <div class="guardItem"><strong>Exact cent math</strong><span>Solves cartons, MOQs &amp; one-time freight</span></div>
+          <div class="guardItem"><strong>Founder sign-off</strong><span>Never auto-sends emails or purchase orders</span></div>
+        </div>
+        <div class="vsFootNote pro">
+          Clear boundary of responsibility: this offline demo replays pre-extracted terms locally; the full local app pairs 1 optional free-tier AI extraction call with deterministic cent-level math and manual founder sign-off.
+        </div>
+      </article>
+    </div>
+
+    <!-- Verified Benchmark Proof Strip -->
+    <section class="proofWrap">
+      <div class="proofHead">
+        <h3>Why not just paste the order into a general LLM?</h3>
+        <span>Blind paired evaluation · 25 complex orders · same Groq Free model (qwen/qwen3.8-27b)</span>
+      </div>
+      <div class="proofGrid">
+        <div class="proofCard">
+          <small>Direct LLM prompt</small>
+          <div class="proofBig">2 / 25</div>
+          <p class="proofMeta">Only 2 exact complete plans, with <strong>2 wrong approvals</strong>. Models read prose well, but hallucinate across carton multiples, MOQs, flat freight, and arrival traps.</p>
+        </div>
+        <div class="proofCard">
+          <small>General Agent (LLM calls solver tool)</small>
+          <div class="proofBig">0 / 25</div>
+          <p class="proofMeta">0 strict complete plans (14/25 decisions right, <strong>5 wrong approvals</strong>). Strict grading requires exact vendor split, pack counts, freight, and decision — self-orchestrated tool arguments frequently mis-pass constraints.</p>
+        </div>
+        <div class="proofCard win">
+          <small>Offerdesk Hybrid Agent (This submission)</small>
+          <div class="proofBig">24 / 25</div>
+          <p class="proofMeta">24 exact complete plans, <strong>25 / 25 correct 3-way decisions</strong> (Review / Hold / Blocked), and <strong>0 wrong approvals</strong>. One bounded AI extraction + deterministic local math + human sign-off.</p>
+        </div>
+      </div>
+      <div class="humanBar" aria-label="Human time-saved pilot summary">
+        <div class="humanBarMain">
+          <small>Human Time-Saved Pilot · n = 4 first-time participants (balanced A–D)</small>
+          <p>Manual review scored <strong>4 / 8 correct</strong> with <strong>2 wrong approvals</strong>; Offerdesk-assisted review scored <strong>8 / 8 correct</strong> with <strong>0 wrong approvals</strong>. Across 4 matched correct pairs (3 participants), mean time dropped from <strong>125.8 s</strong> to <strong>32.3 s</strong> (small pilot sample; fictional paired orders; excludes model wait).</p>
+        </div>
+        <div class="humanStats">
+          <div class="humanStat"><strong>74.3%</strong><span>Relative time saved</span></div>
+          <div class="humanStat"><strong>8 / 8</strong><span>Assisted accuracy</span></div>
+          <div class="humanStat"><strong>0</strong><span>Assisted wrong approvals</span></div>
+        </div>
+      </div>
+      <div class="trialNote">
+        <span>Inspect all 25 blind cases in <a class="inlineLink" href="Offerdesk-blind.html" target="_blank" rel="noopener">Offerdesk-blind.html</a> or read the full human pilot summary in <a class="inlineLink" href="Offerdesk-time-report.md" target="_blank" rel="noopener">Offerdesk-time-report.md</a> (included in the review bundle; unzip <strong>Offerdesk-trial.zip</strong> to run your own timed trial).</span>
+        <button type="button" class="btnGhost" id="goAgentTop">Explore all 5 interactive scenarios →</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 2: 3-STEP INTERACTIVE AGENT WALKTHROUGH                        -->
+  <!-- =================================================================== -->
+  <section id="viewAgent" hidden>
+    <div class="wizardStage">
+      <div class="caseStrip" id="agentCases"></div>
+
+      <div class="stepper" role="tablist">
+        <button type="button" class="stepPill active" data-step="1"><i>1</i><span>Incoming Order (Raw Inbox)</span></button>
+        <button type="button" class="stepPill" data-step="2"><i>2</i><span>AI Trap Check &amp; Exact Math</span></button>
+        <button type="button" class="stepPill" data-step="3"><i>3</i><span>Adjust &amp; Final Decision</span></button>
+      </div>
+
+      <!-- STEP 1: Clean Inbox View (0 input boxes) -->
+      <div class="panel" id="wizStep1">
+        <p class="storyBanner" id="w1Story"></p>
+        <div class="inboxGrid">
+          <div class="msgCard">
+            <div class="msgLabel">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Customer Request
+            </div>
+            <div class="msgBody" id="w1Customer"></div>
+          </div>
+          <div class="msgCard">
+            <div class="msgLabel">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              Warehouse Stock &amp; Cash Cap
+            </div>
+            <div class="msgBody" id="w1Inventory"></div>
+          </div>
+          <div class="msgCard">
+            <div class="msgLabel">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Supplier Quotes Received
+            </div>
+            <div class="vendorMsgList" id="w1Vendors"></div>
+          </div>
+        </div>
+        <div class="centerCta">
+          <button type="button" class="btnPrimary" id="runAgentBtn" style="padding:13px 28px;font-size:15px">Run Offerdesk Agent on This Order →</button>
+          <span style="font-size:12.5px;color:var(--muted)">Try scanning the three cards above first — would you accept or hold?</span>
+        </div>
+      </div>
+
+      <!-- STEP 2: Visual 3-Stage Pipeline Reveal -->
+      <div class="panel" id="wizStep2" hidden>
+        <div class="pipeStage" id="pipe1">
+          <div class="stageHead">
+            <h3><span class="stageNum">A</span> AI extracts structured terms with source citations</h3>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="stageTag">Replayed offline · 1 free AI call in full app</span>
+              <button type="button" class="btnGhost" id="replayPipe" style="padding:4px 10px;font-size:12px">Replay</button>
+            </div>
+          </div>
+          <div class="extractGrid" id="extractGrid"></div>
+          <div class="sourcePop" id="sourcePop" hidden></div>
+        </div>
+
+        <div class="pipeStage" id="pipe2">
+          <div class="stageHead">
+            <h3><span class="stageNum">B</span> Traps caught before math runs</h3>
+            <span class="stageTag">Deadline &amp; clause guardrails</span>
+          </div>
+          <div class="trapList" id="trapList"></div>
+          <div id="conflictArea" hidden>
+            <div class="conflictGrid" id="conflictCards"></div>
+            <div class="limitBanner" id="conflictLimit"></div>
+          </div>
+        </div>
+
+        <div class="pipeStage" id="pipe3">
+          <div class="stageHead">
+            <h3><span class="stageNum">C</span> Local solver computes optimal plan</h3>
+            <span class="stageTag">Exact cent-level math</span>
+          </div>
+          <div class="verdictCard" id="step2Verdict" aria-live="polite"></div>
+        </div>
+
+        <div class="stepFooter">
+          <button type="button" class="btnGhost" id="backTo1">← Back to Raw Inbox</button>
+          <button type="button" class="btnPrimary" id="goTo3">Step 3: Adjust Terms &amp; Decide →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Optional Tuner Drawer + Human Sign-Off -->
+      <div id="wizStep3" hidden>
+        <div class="verdictCard" id="step3Verdict" aria-live="polite"></div>
+
+        <button type="button" class="tunerToggle" id="tunerToggle">
+          <span style="display:inline-flex;align-items:center;gap:7px">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            Adjust order numbers or test hypothetical scenarios (quantity, stock, quotes, margin)
+          </span>
+          <span id="tunerArrow">Expand ▾</span>
+        </button>
+
+        <div class="tunerBody" id="tunerBody" hidden>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap">
+            <strong style="font-size:14px;color:var(--navy)">Edit any number below — the verdict card above updates instantly</strong>
+            <button type="button" class="btnGhost" id="resetOrder" style="padding:5px 11px;font-size:12.5px">Reset defaults</button>
+          </div>
+          <div class="formGrid3" id="coreFields">
+            <div class="fBox"><label for="edNeed">Buyer quantity</label><input id="edNeed" type="number" min="1" step="1"></div>
+            <div class="fBox"><label for="edStock">Free warehouse stock</label><input id="edStock" type="number" min="0" step="1"></div>
+            <div class="fBox"><label for="edCap">Upfront cash cap ($)</label><input id="edCap" type="number" min="0" step=".01"></div>
+          </div>
+
+          <div style="font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:8px">Upstream supplier quotes (check to include, uncheck to exclude)</div>
+          <div id="edVendors"></div>
+
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)">
+            <label class="checkRow" style="margin:0 0 10px;font-weight:650">
+              <input type="checkbox" id="edMarginOn">
+              <span>Include gross margin check (sale price, stock cost, target %)</span>
+            </label>
+            <div id="edMarginFields" hidden>
+              <div class="formGrid3">
+                <div class="fBox"><label for="edPrice">Selling price ($/unit)</label><input id="edPrice" type="number" min=".01" step=".01"></div>
+                <div class="fBox"><label for="edCost">Free stock cost ($/unit)</label><input id="edCost" type="number" min="0" step=".01"></div>
+                <div class="fBox"><label for="edTarget">Target margin (%)</label><input id="edTarget" type="number" min="0" max="99.99" step=".01"></div>
+              </div>
+              <label class="checkRow" style="margin:0">
+                <input type="checkbox" id="edReuse">
+                <span>Credit reusable surplus units (count leftover carton units as inventory instead of sunk cost)</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <section class="decisionCard">
+          <h3 style="margin:0 0 4px;font-size:16.5px;font-weight:750;color:var(--navy)">Final Step: Founder Sign-Off</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--muted)">Offerdesk never sends messages or places purchase orders. Record your decision and export a clean note for your buyer or team.</p>
+
+          <label class="checkRow">
+            <input type="checkbox" id="humanVerified">
+            <span>I have verified the quantities, delivery deadlines, and risk flags above</span>
+          </label>
+
+          <div class="choiceGrid" id="decisionCards">
+            <button type="button" class="choiceCard selected" data-val="ask">
+              <strong>Ask for clarification</strong>
+              <small>Confirm stock, delivery window, or price first</small>
+            </button>
+            <button type="button" class="choiceCard" data-val="hold">
+              <strong>Hold this order</strong>
+              <small>Over cash cap, short on stock, or below margin target</small>
+            </button>
+            <button type="button" class="choiceCard" data-val="review" id="btnAccept">
+              <strong>Proceed to fulfill</strong>
+              <small id="acceptHint">Tick the verification box above to unlock</small>
+            </button>
+          </div>
+
+          <input id="decisionNote" type="text" placeholder="Optional note (e.g., Ask buyer if $3.50/cup is acceptable before confirming)" style="margin-bottom:12px">
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button type="button" class="btnPrimary" id="genNoteBtn">Generate Decision Note</button>
+            <button type="button" class="btnGhost" id="copyNoteBtn" hidden>Copy Note</button>
+            <button type="button" class="btnGhost" id="dlNoteBtn" hidden>Download .txt</button>
+          </div>
+          <div class="savedBox" id="savedNote" role="status"></div>
+
+          <div class="stepFooter">
+            <button type="button" class="btnGhost" id="backTo2">← Back to Step 2 Breakdown</button>
+            <button type="button" class="btnGhost" id="nextCaseBtn">Next Scenario →</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 3: STANDALONE OWN-ORDER CALCULATOR                             -->
+  <!-- =================================================================== -->
+  <section id="viewCustom" hidden>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+      <div>
+        <h2 style="margin:0 0 3px;font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--navy)">Price Your Own Wholesale Order</h2>
+        <p style="margin:0;font-size:13.5px;color:var(--muted)">100% local offline calculation — zero network calls, zero data uploaded. Enter your terms to compute the lowest-cash supplier split instantly.</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btnGhost" id="cFillDemo">Load Sample Order</button>
+        <button type="button" class="btnGhost" id="cClear">Clear</button>
+      </div>
+    </div>
+
+    <div class="customGrid">
+      <div class="panel" style="padding:20px 22px">
+        <div style="font-size:13.5px;font-weight:750;color:var(--navy);margin-bottom:10px">1. Order &amp; Cash Cap</div>
+        <div class="formGrid3">
+          <div class="fBox"><label for="cNeed">Buyer quantity</label><input id="cNeed" type="number" min="1" step="1" placeholder="e.g. 50"></div>
+          <div class="fBox"><label for="cStock">Free shelf stock</label><input id="cStock" type="number" min="0" step="1" placeholder="e.g. 12"></div>
+          <div class="fBox"><label for="cCap">Upfront cash cap ($)</label><input id="cCap" type="number" min="0" step=".01" placeholder="e.g. 120"></div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin:14px 0 9px">
+          <strong style="font-size:13.5px;color:var(--navy)">2. Supplier Quotes (1 to 3 vendors)</strong>
+          <button type="button" class="btnGhost" id="cAddVendor" style="padding:4px 10px;font-size:12.5px">+ Add Supplier</button>
+        </div>
+        <div id="cVendors"></div>
+
+        <details style="margin-top:14px;padding-top:12px;border-top:1px solid var(--line)">
+          <summary style="cursor:pointer;font-size:13.5px;font-weight:650;color:var(--accent)">3. Optional: Gross Margin Check &amp; Source Memo</summary>
+          <div style="margin-top:12px">
+            <label class="checkRow" style="margin:0 0 10px;font-weight:650">
+              <input type="checkbox" id="cMarginOn"><span>Enable gross margin check</span>
+            </label>
+            <div id="cMarginBox" hidden>
+              <div class="formGrid3">
+                <div class="fBox"><label for="cPrice">Selling price ($)</label><input id="cPrice" type="number" min=".01" step=".01" placeholder="e.g. 4.20"></div>
+                <div class="fBox"><label for="cCost">Free stock cost ($)</label><input id="cCost" type="number" min="0" step=".01" placeholder="e.g. 2.00"></div>
+                <div class="fBox"><label for="cTarget">Target margin (%)</label><input id="cTarget" type="number" min="0" max="99.99" step=".01" placeholder="e.g. 25"></div>
+              </div>
+              <label class="checkRow" style="margin:0 0 12px">
+                <input type="checkbox" id="cReuse">
+                <span>Credit reusable surplus units (count leftover carton units as inventory instead of sunk cost)</span>
+              </label>
+            </div>
+            <textarea id="cMemo" rows="3" placeholder="Optional: paste buyer email or supplier terms to include when exporting your decision note"></textarea>
+          </div>
+        </details>
+      </div>
+
+      <div>
+        <div class="verdictCard" id="cVerdict" aria-live="polite"></div>
+        <div class="panel" id="cExportBox" hidden style="margin-top:12px;padding:13px 16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span style="font-size:13px;font-weight:700;color:var(--navy)">Export Order Summary</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btnGhost" id="cCopyNote" style="padding:6px 12px;font-size:12.5px">Copy Note</button>
+              <button type="button" class="btnGhost" id="cDlNote" style="padding:6px 12px;font-size:12.5px">Download .txt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Offerdesk · Single-item USD exact integer-cent arithmetic · Profit estimates exclude taxes and overhead · Final commercial commitments stay with the founder</footer>
+</main>
+
+<script>
+
+function cmpTuple(a, b) {
+  for (let i = 0; i < Math.min(a.length, b.length); i++) {
+    if (Array.isArray(a[i]) && Array.isArray(b[i])) {
+      const c = cmpTuple(a[i], b[i]);
+      if (c !== 0) return c;
+    } else if (a[i] !== b[i]) {
+      return a[i] < b[i] ? -1 : 1;
+    }
+  }
+  return a.length - b.length;
+}
+
+function solvePlan(facts) {
+  const { need, available, cash_limit: budget, quotes } = facts;
+  if (![need, available, budget].every(n => Number.isInteger(n) && n >= 0) || need === 0) {
+    throw new Error('Check buyer quantity, free stock, and cash cap.');
+  }
+  if (!Array.isArray(quotes) || quotes.length < 1 || quotes.length > 3) {
+    throw new Error('Enter between 1 and 3 supplier quotes.');
+  }
+  const gap = Math.max(0, need - available);
+  const choices = [];
+  for (const offer of quotes) {
+    if (offer === null) {
+      choices.push([[0, 0, 0]]);
+      continue;
+    }
+    const [size, price, fee, low, high] = offer;
+    if (!offer.every(n => Number.isInteger(n) && n >= 0) || !size || !(1 <= low && low <= high)) {
+      throw new Error('Check pack size, pack price, and min/max pack limits.');
+    }
+    const last = Math.min(high, Math.max(low, Math.ceil(gap / size)));
+    if (last - low > 500) throw new Error('Pack range for a single supplier is too wide (>500 steps).');
+    const list = [[0, 0, 0]];
+    for (let n = low; n <= last; n++) list.push([n * price + fee, n * size, n]);
+    choices.push(list);
+  }
+  if (choices.reduce((p, c) => p * c.length, 1) > 1000000) throw new Error('Too many pack combinations; tighten max pack limits.');
+
+  let best = null;
+  function dfs(i, cash, units, packs) {
+    if (i === choices.length) {
+      if (units < gap) return;
+      const key = [cash, units, packs];
+      if (!best || cmpTuple(key, best) < 0) best = key;
+      return;
+    }
+    for (const [c, u, n] of choices[i]) dfs(i + 1, cash + c, units + u, [...packs, n]);
+  }
+  dfs(0, 0, 0, []);
+  return {
+    gap,
+    cash: best ? best[0] : null,
+    packs: best ? best[2] : quotes.map(() => 0),
+    decision: (!best || best[0] > budget) ? 'hold' : 'review'
+  };
+}
+
+function solveReview(facts) {
+  const result = solvePlan(facts);
+  const { gap, cash } = result;
+  const quotes = facts.quotes;
+  if (cash === null) {
+    const cap = quotes.reduce((s, q) => s + (q ? q[0] * q[4] : 0), 0);
+    result.shortfall = gap - cap;
+  } else if (cash > facts.cash_limit) {
+    result.increase = cash - facts.cash_limit;
+  } else if (gap > 0) {
+    const risks = [];
+    result.packs.forEach((count, i) => {
+      if (!count) return;
+      const rest = quotes.slice();
+      rest[i] = null;
+      const alt = solvePlan({ ...facts, quotes: rest });
+      if (alt.decision === 'hold') risks.push({ index: i, cash: alt.cash });
+    });
+    result.risks = risks;
+  }
+  return result;
+}
+
+function compareMargin(facts) {
+  const need = facts.need;
+  const stock = Math.min(need, facts.available);
+  const gap = need - stock;
+  const econ = facts.economics;
+  const price = econ.price;
+  const unit_cost = stock ? econ.unit_cost : 0;
+  const target = econ.target;
+  const reuse = !!econ.reuse;
+  const priority = econ.priority;
+  const revenue = need * price;
+  const stock_cost = stock * unit_cost;
+  const cap = facts.cash_limit;
+
+  const choices = [];
+  for (const quote of facts.quotes) {
+    const legs = [[0, 0, 0, 0, 0]];
+    if (quote && gap > 0) {
+      const [size, p, fee, lo, hi] = quote;
+      const end = Math.min(hi, Math.max(lo, Math.ceil(gap / size)));
+      if (end - lo > 500) throw new Error('Pack range is too wide.');
+      for (let count = lo; count <= end; count++) {
+        const removable = (count === lo ? count : 1) * size;
+        legs.push([count, count * size, count * p, fee, removable]);
+      }
+    }
+    choices.push(legs);
+  }
+  if (choices.reduce((p, c) => p * c.length, 1) > 1000000) throw new Error('Too many pack combinations.');
+
+  const best = {}, ranks = {}, single = [];
+  function offer(label, rank, row) {
+    if (!(label in ranks) || cmpTuple(rank, ranks[label]) < 0) {
+      best[label] = row;
+      ranks[label] = rank;
+    }
+  }
+
+  function dfs(i, counts, units, goods, fees, picked) {
+    if (i === choices.length) {
+      const extra = units - gap;
+      if (extra < 0) return;
+      for (const leg of picked) {
+        if (leg[0] && leg[4] <= extra) return;
+      }
+      const cash = goods + fees;
+      const residual = units ? Math.floor((2 * goods * extra + units) / (2 * units)) : 0;
+      const cost = stock_cost + cash - (reuse ? residual : 0);
+      const profit = revenue - cost;
+      const reaches = BigInt(profit) * 10000n >= BigInt(target) * BigInt(revenue);
+      const divisor = BigInt(need) * BigInt(10000 - target);
+      const floor = cost <= 0 ? 1 : Math.max(1, Number((BigInt(cost) * 10000n + divisor - 1n) / divisor));
+      const row = {
+        packs: counts.slice(), cash, extra, goods, fees, residual, cost, profit, floor,
+        meets: reaches, affordable: cash <= cap
+      };
+      if (counts.filter(n => n > 0).length === 1) single.push(row);
+      const key = [cash, extra, counts.slice()];
+      offer('cash', key, row);
+      if (reaches) offer('target', key, row);
+      if (cash <= cap) {
+        offer('cost', [cost, ...key], row);
+        offer('extras', [extra, cash, counts.slice()], row);
+      }
+      return;
+    }
+    for (const leg of choices[i]) {
+      dfs(i + 1, [...counts, leg[0]], units + leg[1], goods + leg[2], fees + leg[3], [...picked, leg]);
+    }
+  }
+  dfs(0, [], 0, 0, 0, []);
+  if (!Object.keys(best).length) return null;
+
+  let selected;
+  if (priority === 'target') {
+    selected = (best.target && best.target.affordable) ? 'target' : (best.cost ? 'cost' : 'cash');
+  } else {
+    selected = best[priority] ? priority : 'cash';
+  }
+  const chosen = best[selected];
+  const revAfterTarget = Number((BigInt(revenue) * BigInt(10000 - target)) / 10000n);
+  const required = Math.max(0, stock_cost + chosen.cash - revAfterTarget);
+  let minimum = 0;
+  if (required > 0) {
+    minimum = null;
+    if (chosen.residual >= required) {
+      const denom = BigInt(2 * chosen.goods);
+      const numer = BigInt(2 * required - 1) * BigInt(gap + chosen.extra);
+      minimum = Number((numer + denom - 1n) / denom);
+    }
+  }
+  single.sort((a, b) => a.cash - b.cash);
+  return {
+    price, stock, unit_cost, stock_cost, minimum_reuse: minimum, single,
+    revenue, target, reuse, plans: best, selected
+  };
+}
+
+function applyMargin(facts, base) {
+  const econ = compareMargin(facts);
+  if (!econ) return base;
+  const row = econ.plans[econ.selected];
+  const result = {
+    gap: base.gap, cash: row.cash, packs: row.packs, economics: econ,
+    decision: (row.affordable && row.meets) ? 'review' : 'hold'
+  };
+  if (!row.affordable) result.increase = row.cash - facts.cash_limit;
+  if (result.decision === 'review') {
+    result.risks = [];
+    row.packs.forEach((n, i) => {
+      if (!n) return;
+      const quotes = facts.quotes.slice();
+      quotes[i] = null;
+      const alt = compareMargin({ ...facts, quotes });
+      let issue = null;
+      if (!alt) issue = 'supply';
+      else if (!alt.plans.cost) issue = 'cash';
+      else if (!alt.plans.cost.meets) issue = 'margin';
+      if (issue) result.risks.push({ index: i, issue });
+    });
+  }
+  return result;
+}
+
+async function post(path, data) {
+  if (path !== '/plan') throw new Error('Offline local mode only.');
+  const result = solveReview(data);
+  if (data.economics) return applyMargin(data, result);
+  if (!data.alternative || result.decision !== 'hold') return result;
+  let low = data.available;
+  let high = data.need - (result.shortfall || 0);
+  let best = { cash: 0, packs: data.quotes.map(() => 0) };
+  while (low < high) {
+    const mid = Math.floor((low + high + 1) / 2);
+    const trial = solvePlan({ ...data, need: mid });
+    if (trial.decision === 'review') { low = mid; best = trial; }
+    else high = mid - 1;
+  }
+  result.alternative = { units: low, remaining: data.need - low, cash: best.cash, packs: best.packs };
+  return result;
+}
+
+
+const $ = id => document.getElementById(id);
+const usd = c => (c < 0 ? '-$' : '$') + (Math.abs(c) / 100).toFixed(2);
+const toCents = x => Math.round(x * 100);
+const CASES = [{"id": "cups", "tab": "Ceramic Cups · Late Dispatch", "comparePill": "Trap 1 · Cheapest quote ships too late (Cups)", "buyer": "River Market (Friday morning opening)", "item": "Handmade ceramic cups", "unit": "cups", "unitSg": "cup", "story": "You run a 2-person tableware studio. Local retail buyer River Market opens Friday morning and urgently needs 84 ceramic cups at $3.40/cup. Your cash cap is $171 upfront, and you aim for at least 25% gross margin.", "inbox": {"customer": "River Market buyer: We open Friday morning — please deliver 84 handmade ceramic cups before Friday opening at $3.40/cup.", "inventory": "Warehouse & finance: 34 cups on shelf, 8 reserved for standing accounts, leaving 26 free (historical cost $2.00/cup). Upfront cash cap $171. Target gross margin 25%.", "vendors": [{"name": "Orchard Ceramics", "line": "Carton of 12 · $30/carton · $5 flat freight · 1–4 cartons · Thursday delivery guaranteed"}, {"name": "Flint Goods", "line": "Singles $4/cup · $3 flat freight · max 14 cups · Thursday delivery guaranteed"}, {"name": "Sage Wholesale", "line": "Carton of 10 · $21/carton · free freight · max 8 cartons · Friday dispatch only (no morning arrival guarantee)"}]}, "compare": {"pitfalls": ["Forgetting to subtract the 8 reserved cups — assuming 34 are free and short-buying 8 units.", "Picking Sage Wholesale at $21/carton because it looks cheapest, missing that Friday dispatch misses a Friday morning store opening.", "Saying yes once the $168 split fits the $171 cap, only to realize afterward that $3.40/cup yields 22.97% margin — below your 25% floor."], "manualTime": "Cross-checking emails, reserved stock, carton math, and freight by hand usually takes 3–5 minutes under time pressure — one missed clause breaks the order.", "aiCaught": "Subtracts the 8 reserved cups automatically and excludes Sage Wholesale (Friday dispatch cannot guarantee Friday morning arrival).", "solverPlan": "Buys 4 cartons from Orchard (48 cups) + 10 singles from Flint for $168.00 total including flat freight ($3.00 inside cap).", "advice": "Hold before replying: cash fits, but $3.40/cup gives 22.97% margin. Ask the buyer for $3.50/cup to hit 25.17% without changing suppliers."}, "traps": [{"vendor": "Sage Wholesale", "tag": "Late delivery · Excluded", "reason": "Cheapest on paper ($21/carton), but the quote only guarantees Friday dispatch — not delivery before Friday morning opening."}], "cites": {"need": ["84 handmade ceramic cups"], "stock": ["34 cups on shelf, 8 reserved for standing accounts, leaving 26 free"], "cap": ["Upfront cash cap $171"]}, "text": "Subject: Urgent River Market Friday opening restock\nCustomer email: Deliver 84 handmade ceramic cups before Friday morning opening; target price $3.40/cup.\nInventory & cap: SKU CUP · 34 on hand · 8 reserved · 26 free ($2.00/cup historical cost) · Cash cap $171.00 · Target margin 25%\nOrchard Ceramics: 12 per carton · $30/carton · $5 flat freight · min 1, max 4 cartons · Thursday delivery guaranteed\nFlint Goods: Singles at $4/cup · $3 flat freight · min 1, max 14 cups · Thursday delivery guaranteed\nSage Wholesale: 10 per carton · $21/carton · free freight · min 1, max 8 cartons · Friday dispatch only (no morning arrival guarantee)", "raw": {"quotes": {"Orchard Ceramics": [12, 3000, 500, 1, 4], "Flint Goods": [1, 400, 300, 1, 14], "Sage Wholesale": null}, "preview_quotes": {"Sage Wholesale": [10, 2100, 0, 1, 8]}, "reasons": {"Sage Wholesale": "arrival"}, "need": 84, "available": 26, "cash_limit": 17100}, "scenario": {"price": 340, "unit_cost": 200, "target": 2500}}, {"id": "bags", "tab": "Canvas Totes · Stock Conflict", "comparePill": "Trap 2 · Two warehouse sheets conflict (Totes)", "buyer": "Cornerstone Bookshop", "item": "Canvas tote bags", "unit": "totes", "unitSg": "tote", "story": "Cornerstone Bookshop orders 32 canvas totes with a tight $30 upfront cash cap. At 09:00 your warehouse sends two conflicting counts (12 free vs. 28 free). What should you tell the warehouse and the buyer?", "inbox": {"customer": "Cornerstone Bookshop: Please confirm delivery of 32 canvas tote bags.", "inventory": "Warehouse Sheet A (09:00): 12 free totes.\nWarehouse Sheet B (09:00): 28 free totes (unreconciled conflict).\nCash cap: Maximum $30.00 new spend on this order.", "vendors": [{"name": "Pond Bags", "line": "Singles at $4/tote · free freight · up to 40 totes · on-time delivery guaranteed"}]}, "compare": {"pitfalls": ["Guessing the optimistic sheet (28 free) and accepting — if only 12 are actually on the shelf, restocking costs $80 against a $30 cap.", "Rejecting the order outright before checking whether the true count clears the break-even threshold.", "Failing to compute the largest partial shipment you can safely offer if stock turns out to be 12."], "manualTime": "Re-running scenarios for two stock counts, finding the exact break-even count, and sizing a partial offer creates instant spreadsheet friction.", "aiCaught": "Flags the 12 vs. 28 inventory conflict immediately, refuses to guess between sheets, and locks approval until reconciled.", "solverPlan": "Evaluates both counts side-by-side ($80 over cap at 12 free vs. $16 within cap at 28 free) and solves the exact break-even threshold: 25 free totes.", "advice": "Ask one exact question: confirm at least 25 free totes with the warehouse. If only 12 exist, offer a partial delivery of 19 totes ($28 spend)."}, "traps": [{"vendor": "Conflicting warehouse reports", "tag": "Unreconciled · Approval locked", "reason": "Sheet A reports 12 free totes while Sheet B reports 28. Offerdesk never guesses — it evaluates both counts side by side and computes the exact break-even stock."}], "conflictStock": [12, 28], "cites": {"need": ["32 canvas tote bags"], "stock": ["12 free totes", "28 free totes (unreconciled conflict)"], "cap": ["Maximum $30.00 new spend"]}, "text": "Customer email: We would like to order 32 canvas tote bags.\nWarehouse Sheet A (09:00): 12 free totes available.\nWarehouse Sheet B (09:00): 28 free totes available (conflict unresolved).\nFinance note: Upfront cash cap for this order is $30.00.\nPond Bags: Singles at $4/tote, up to 40 totes, free freight, on-time delivery guaranteed.", "raw": {"quotes": {"Pond Bags": [1, 400, 0, 1, 40]}, "reasons": {}, "need": 32, "available": null, "cash_limit": 3000}}, {"id": "candles", "tab": "Scented Candles · Withdrawn Quote", "comparePill": "Trap 3 · Cheapest quote withdrawn yesterday (Candles)", "buyer": "Harbor Boutique Hotel", "item": "Scented soy candles", "unit": "candles", "unitSg": "candle", "story": "Harbor Boutique Hotel needs 27 scented candles for an event. Only 7 are free on the shelf, your cash cap is $80, and three supplier quotes sit in your inbox — two of which are invalid.", "inbox": {"customer": "Harbor Boutique Hotel: Urgent event order for 27 scented candles (upfront cash cap $80).", "inventory": "Warehouse count: 7 free candles on shelf (shortfall of 20 candles).", "vendors": [{"name": "North Studio", "line": "Monday quote: 5/case at $10/case, max 9 cases.\nTuesday update: Monday quote withdrawn; no replacement quote issued."}, {"name": "Valley Trade", "line": "$9/case, up to 10 cases (units per case not stated)."}, {"name": "Lark Supply", "line": "Singles at $3/candle, free freight, on-time delivery — only 19 left in stock."}]}, "compare": {"pitfalls": ["Skimming Monday's low price from North Studio ($10/case) and missing Tuesday's withdrawal email.", "Assuming Valley Trade ($9/case) can fill the gap even though the pack size is missing from the quote.", "Glancing at Lark Supply's 19 candles and missing that 7 + 19 = 26 — leaving you 1 candle short of the buyer's 27."], "manualTime": "Multi-email revisions bury withdrawals and missing pack counts, making it dangerously easy to promise an order you cannot physically fulfill.", "aiCaught": "Excludes both invalid quotes automatically: North Studio (withdrawn Tuesday) and Valley Trade (missing units per case).", "solverPlan": "Only Lark Supply (max 19) remains: 7 free + 19 bought = 26 candles. Flags an exact 1-candle physical shortfall and locks approval.", "advice": "Do not commit to 27 candles. Source a backup vendor or ask the hotel whether 26 candles works ($57.00 spend, inside your $80 cap)."}, "traps": [{"vendor": "North Studio", "tag": "Quote withdrawn · Excluded", "reason": "Tuesday's follow-up explicitly withdrew Monday's $10/case quote with no active replacement."}, {"vendor": "Valley Trade", "tag": "Missing pack size · Excluded", "reason": "Quote states $9/case without specifying units per case, so total quantity cannot be verified."}], "cites": {"need": ["27 scented candles"], "stock": ["7 free candles on shelf"], "cap": ["upfront cash cap $80"], "capSource": "customer"}, "text": "Customer email: Hotel event requires 27 scented soy candles. Upfront cash cap $80.00.\nWarehouse count: 7 free candles currently available.\nNorth Studio (Monday): 5 per case, $10/case, up to 9 cases.\nNorth Studio (Tuesday update): Monday quote is withdrawn; no replacement quote available.\nValley Trade: $9/case, up to 10 cases, units per case unspecified.\nLark Supply: Singles at $3/candle, 19 remaining, free freight, on-time delivery guaranteed.", "raw": {"quotes": {"North Studio": null, "Valley Trade": null, "Lark Supply": [1, 300, 0, 1, 19]}, "preview_quotes": {"North Studio": [5, 1000, 0, 1, 9]}, "reasons": {"North Studio": "withdrawn", "Valley Trade": "size"}, "need": 27, "available": 7, "cash_limit": 8000}}, {"id": "linen", "tab": "Linen Pouches · Carton Surplus", "buyer": "Urban Concept Store", "item": "Linen pouches", "unit": "pouches", "unitSg": "pouch", "story": "Urban Concept Store wants 30 linen pouches at $4.00 each. You have 10 free ($2.00 cost), a $90 cap, and a 25% margin target. Buying singles leaves zero leftovers but squeezes margin, while a whole carton lowers unit cost but leaves surplus stock.", "inbox": {"customer": "Urban Concept Store: Requesting 30 linen pouches at $4.00/pouch.", "inventory": "Warehouse & margin goal: 10 free pouches ($2.00/pouch cost). Cash cap $90.00, target gross margin 25%.", "vendors": [{"name": "Atlas Textiles", "line": "Singles at $4/pouch · up to 20 pouches · free freight · on time"}, {"name": "Birch Workshop", "line": "Carton of 24 at $84/carton ($3.50/pouch) · 1 carton available · free freight"}, {"name": "Cove Textiles", "line": "Carton of 30 at $90/carton ($3.00/pouch) · 1 carton available · free freight"}]}, "traps": [], "cites": {"need": ["30 linen pouches"], "stock": ["10 free pouches"], "cap": ["Cash cap $90.00"]}, "text": "Buyer asks for 30 linen pouches at $4.00 each.\nInventory: 10 free pouches, historical cost $2.00/pouch.\nFounder limits: Upfront cash cap $90.00, target gross margin 25%.\nAtlas Textiles: Singles at $4/pouch, max 20 pouches, free freight, on time.\nBirch Workshop: Carton of 24 at $84/carton, 1 carton available, free freight, on time.\nCove Textiles: Carton of 30 at $90/carton, 1 carton available, free freight, on time.", "raw": {"need": 30, "available": 10, "cash_limit": 9000, "quotes": {"Atlas Textiles": [1, 400, 0, 1, 20], "Birch Workshop": [24, 8400, 0, 1, 1], "Cove Textiles": [30, 9000, 0, 1, 1]}}, "scenario": {"price": 400, "unit_cost": 200, "target": 2500}, "highlightReuse": true}, {"id": "soap", "tab": "Artisan Soap · Split Order", "buyer": "Coastal Inns Group", "item": "Artisan soap bars", "unit": "bars", "unitSg": "bar", "story": "Coastal Inns Group orders 71 artisan soap bars. You hold 44 bars (8 reserved, 36 free), leaving a 35-bar gap inside a $90 cap. Combine whole cartons plus singles for minimum cash — and spot single-supplier fragility.", "inbox": {"customer": "Coastal Inns Group: Please supply 71 artisan soap bars.", "inventory": "Inventory & cap: 44 on hand, 8 reserved, 36 free. Upfront cash cap $90.00.", "vendors": [{"name": "Pine Mill", "line": "Carton of 8 · $18/carton · min 2, max 4 cartons · $4 flat freight · on time"}, {"name": "Brook Studio", "line": "Singles at $3/bar · max 6 bars · free freight · on time"}]}, "traps": [], "cites": {"need": ["71 artisan soap bars"], "stock": ["44 on hand, 8 reserved, 36 free"], "cap": ["Upfront cash cap $90.00"]}, "text": "Customer email: Ordering 71 artisan soap bars.\nInventory count: 44 on hand, 8 reserved, 36 free.\nFinance note: Upfront cash cap $90.00.\nPine Mill: 8 per carton, $18/carton, min 2, max 4 cartons, $4 flat freight, on time.\nBrook Studio: Singles at $3/bar, max 6 bars, free freight, on time.", "raw": {"quotes": {"Pine Mill": [8, 1800, 400, 2, 4], "Brook Studio": [1, 300, 0, 1, 6]}, "reasons": {}, "need": 71, "available": 36, "cash_limit": 9000}}];
+
+const plural = (n, sg, pl) => n === 1 ? sg : pl;
+
+// =========================================================================
+// Top-level View Switching
+// =========================================================================
+function setView(viewName) {
+  for (const btn of document.querySelectorAll('.navTab')) {
+    btn.classList.toggle('active', btn.dataset.view === viewName);
+  }
+  $('viewCompare').hidden = viewName !== 'compare';
+  $('viewAgent').hidden = viewName !== 'agent';
+  $('viewCustom').hidden = viewName !== 'custom';
+  window.scrollTo(0, 0);
+}
+for (const btn of document.querySelectorAll('.navTab')) {
+  btn.onclick = () => setView(btn.dataset.view);
+}
+
+// =========================================================================
+// VIEW 1: Before vs After Comparison
+// =========================================================================
+const COMPARE_INDICES = [0, 1, 2];
+let cmpIdx = 0;
+
+function renderCompare(caseIndex) {
+  cmpIdx = caseIndex;
+  const c = CASES[caseIndex];
+  for (const b of $('comparePills').children) {
+    b.classList.toggle('active', Number(b.dataset.ci) === caseIndex);
+  }
+  const inbox = $('cmpInbox');
+  inbox.replaceChildren();
+  const addRow = (lbl, txt) => {
+    const r = document.createElement('div'); r.className = 'miniInboxRow';
+    const b = document.createElement('b'); b.textContent = lbl;
+    const s = document.createElement('span'); s.textContent = txt;
+    r.append(b, s); inbox.append(r);
+  };
+  addRow('Customer Email', c.inbox.customer);
+  addRow('Warehouse & Budget', c.inbox.inventory);
+  addRow('Supplier Quotes', c.inbox.vendors.map(v => v.name + ': ' + v.line.replace(/\n/g, ' ')).join('\n'));
+
+  const ul = $('cmpPitfalls'); ul.replaceChildren();
+  for (const p of c.compare.pitfalls) {
+    const li = document.createElement('li');
+    const ic = document.createElement('span'); ic.className = 'pitIcon'; ic.textContent = '!';
+    const sp = document.createElement('span'); sp.textContent = p;
+    li.append(ic, sp); ul.append(li);
+  }
+  $('cmpManualTime').textContent = c.compare.manualTime;
+  $('cmpAiCaught').textContent = c.compare.aiCaught;
+  $('cmpSolverPlan').textContent = c.compare.solverPlan;
+  $('cmpAdvice').textContent = c.compare.advice;
+}
+
+COMPARE_INDICES.forEach(ci => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'pillBtn'; b.dataset.ci = ci;
+  b.textContent = CASES[ci].comparePill;
+  b.onclick = () => renderCompare(ci);
+  $('comparePills').append(b);
+});
+
+$('cmpTryBtn').onclick = () => { selectAgentCase(cmpIdx); setView('agent'); };
+$('goAgentTop').onclick = () => { selectAgentCase(0); setView('agent'); };
+
+// =========================================================================
+// Shared Validation & Verdict Computation
+// =========================================================================
+const REASON_LABELS = {
+  arrival: 'Guarantees dispatch date only — not arrival before buyer deadline',
+  withdrawn: 'Quote was withdrawn by supplier in a later message',
+  size: 'Missing units-per-carton specification'
+};
+
+function checkInt(raw, min) {
+  const s = String(raw ?? '').trim();
+  if (!s) return 'empty';
+  return /^\d+$/.test(s) && +s >= min ? 'ok' : 'invalid';
+}
+function checkMoney(raw, min) {
+  const s = String(raw ?? '').trim();
+  if (!s) return 'empty';
+  return /^\d+(?:\.\d{1,2})?$/.test(s) && +s >= min ? 'ok' : 'invalid';
+}
+
+function buildInitialState(c) {
+  const r = c.raw;
+  const sc = c.scenario;
+  const vendors = Object.entries(r.quotes).map(([name, q]) => {
+    const pv = q || r.preview_quotes?.[name];
+    const reasonKey = r.reasons?.[name];
+    return {
+      name,
+      checked: q !== null,
+      excludedReason: reasonKey ? (REASON_LABELS[reasonKey] || 'Excluded during verification') : '',
+      vals: pv ? [String(pv[0]), (pv[1] / 100).toFixed(2), (pv[2] / 100).toFixed(2), String(pv[3]), String(pv[4])] : ['', '', '0', '1', '']
+    };
+  });
+  return {
+    need: r.need == null ? '' : String(r.need),
+    stock: r.available == null ? '' : String(r.available),
+    cap: r.cash_limit == null ? '' : (r.cash_limit / 100).toFixed(2),
+    marginOn: !!sc,
+    price: sc ? (sc.price / 100).toFixed(2) : '',
+    cost: sc ? (sc.unit_cost / 100).toFixed(2) : '',
+    target: sc ? String(sc.target / 100) : '',
+    reuse: false,
+    vendors
+  };
+}
+
+function marginStr(row, e) {
+  return (100 * row.profit / e.revenue).toFixed(2) + '%';
+}
+
+async function computeState(st, c) {
+  const errors = [];
+  const badFields = new Set();
+
+  const sNeed = checkInt(st.need, 1);
+  if (sNeed === 'empty') errors.push('Buyer quantity is required.');
+  else if (sNeed === 'invalid') { errors.push('Buyer quantity must be a whole number of at least 1.'); badFields.add('edNeed'); }
+
+  const sStock = checkInt(st.stock, 0);
+  if (sStock === 'empty') errors.push(c?.conflictStock ? 'Two warehouse sheets conflict (' + c.conflictStock[0] + ' vs ' + c.conflictStock[1] + ' ' + c.unit + '). Confirm free stock before proceeding.' : 'Free warehouse stock is required.');
+  else if (sStock === 'invalid') { errors.push('Free stock must be a whole number (0 or greater).'); badFields.add('edStock'); }
+
+  const sCap = checkMoney(st.cap, 0);
+  if (sCap === 'empty') errors.push('Upfront cash cap is required.');
+  else if (sCap === 'invalid') { errors.push('Cash cap must be a valid dollar amount (up to 2 decimal places).'); badFields.add('edCap'); }
+
+  const vLabels = ['Units/pack', 'Pack price', 'Flat freight', 'Min packs', 'Max packs'];
+  st.vendors.forEach((v, vi) => {
+    if (!v.checked) return;
+    const empties = [], bads = [];
+    v.vals.forEach((val, fi) => {
+      const money = fi === 1 || fi === 2;
+      const r = money ? checkMoney(val, 0) : checkInt(val, 1);
+      if (r === 'empty') empties.push(vLabels[fi]);
+      else if (r === 'invalid') { bads.push(vLabels[fi]); badFields.add('v-' + vi + '-' + fi); }
+    });
+    if (empties.length) errors.push(v.name + ' is missing: ' + empties.join(', ') + '.');
+    if (bads.length) errors.push(v.name + ' has invalid values: ' + bads.join(', ') + '.');
+    if (!empties.length && !bads.length && +v.vals[3] > +v.vals[4]) {
+      errors.push(v.name + ': min packs cannot exceed max packs.');
+      badFields.add('v-' + vi + '-3'); badFields.add('v-' + vi + '-4');
+    }
+  });
+
+  if (st.marginOn) {
+    const sp = checkMoney(st.price, 0.01);
+    if (sp !== 'ok') { errors.push('Selling price must be greater than $0.00.'); badFields.add('edPrice'); }
+    if (st.stock !== '0') {
+      const sc = checkMoney(st.cost, 0);
+      if (sc !== 'ok') { errors.push('Free stock cost must be $0.00 or higher.'); badFields.add('edCost'); }
+    }
+    const tg = checkMoney(st.target, 0);
+    if (tg !== 'ok' || +st.target >= 100) { errors.push('Target gross margin must be between 0 and 99.99%.'); badFields.add('edTarget'); }
+  }
+
+  if (errors.length) {
+    const isConflictOnly = sStock === 'empty' && c?.conflictStock && errors.length === 1;
+    return { ok: false, errors, badFields, isConflictOnly };
+  }
+
+  const facts = {
+    need: +st.need,
+    available: +st.stock,
+    cash_limit: toCents(+st.cap),
+    quotes: st.vendors.map(v => v.checked ? v.vals.map((val, fi) => (fi === 1 || fi === 2) ? toCents(+val) : +val) : null)
+  };
+  if (st.marginOn) {
+    facts.economics = {
+      price: toCents(+st.price),
+      unit_cost: facts.available ? toCents(+st.cost) : 0,
+      target: toCents(+st.target),
+      priority: 'target',
+      reuse: !!st.reuse
+    };
+  } else {
+    facts.alternative = true;
+  }
+  try {
+    const plan = await post('/plan', facts);
+    const riskyUsed = st.vendors.filter((v, i) => plan.packs[i] > 0 && v.excludedReason);
+    return { ok: true, facts, plan, riskyUsed, badFields };
+  } catch (err) {
+    return { ok: false, errors: [err.message], badFields, isConflictOnly: false };
+  }
+}
+
+function paintVerdictCard(container, comp, st, c, options = {}) {
+  container.replaceChildren();
+  const unit = c?.unit || 'units';
+  const unitSg = c?.unitSg || 'unit';
+
+  if (!comp.ok) {
+    const top = document.createElement('div'); top.className = 'verdictTop';
+    const b = document.createElement('span'); b.className = 'vBadge ' + (comp.isConflictOnly ? 'warn' : 'bad');
+    b.textContent = comp.isConflictOnly ? 'Blocked · Conflicting Stock Reports' : 'Complete or Fix Inputs';
+    const tag = document.createElement('span'); tag.style.cssText = 'font-size:12px;color:#94a3b8'; tag.textContent = 'Exact cent-level math';
+    top.append(b, tag);
+    const h = document.createElement('p'); h.className = 'vHeadline';
+    h.textContent = comp.isConflictOnly
+      ? 'Warehouse Sheet A (' + c.conflictStock[0] + ' ' + unit + ') and Sheet B (' + c.conflictStock[1] + ' ' + unit + ') conflict. Offerdesk refuses to guess — confirm at least 25 ' + unit + ' before approving.'
+      : comp.errors.join(' ');
+    container.append(top, h);
+    return;
+  }
+
+  const { facts, plan, riskyUsed } = comp;
+  const e = plan.economics;
+  const chosen = e ? e.plans[e.selected] : null;
+  const cash = chosen ? chosen.cash : plan.cash;
+  const packs = chosen ? chosen.packs : plan.packs;
+  const gap = plan.gap;
+
+  let badgeCls = 'ok', badgeTxt = 'Feasible · Ready to Discuss', headline = '', advice = '';
+  if (cash === null) {
+    badgeCls = 'bad';
+    badgeTxt = 'Hold · Insufficient Supply';
+    headline = 'Buying every available unit from eligible suppliers still leaves you ' + plan.shortfall + ' ' + plural(plan.shortfall, unitSg, unit) + ' short of the order.';
+    advice = 'Do not promise full fulfillment. Source an additional supplier or check if the buyer accepts a partial delivery' +
+      (plan.alternative && plan.alternative.units > 0 ? ' of ' + plan.alternative.units + ' ' + plural(plan.alternative.units, unitSg, unit) + ' (' + usd(plan.alternative.cash) + ' spend).' : '.');
+  } else if (cash > facts.cash_limit) {
+    badgeCls = 'bad';
+    badgeTxt = 'Hold · Over Cash Cap';
+    headline = 'Lowest valid restock costs ' + usd(cash) + ' — exceeding your ' + usd(facts.cash_limit) + ' cash cap by ' + usd(cash - facts.cash_limit) + '.';
+    advice = 'Do not accept on current terms. Either expand your cash cap by ' + usd(cash - facts.cash_limit) +
+      (plan.alternative && plan.alternative.units > 0 ? ', or propose a smaller delivery of ' + plan.alternative.units + ' ' + plural(plan.alternative.units, unitSg, unit) + ' (' + usd(plan.alternative.cash) + ' spend).' : '.');
+  } else if (e && !chosen.meets) {
+    const isLoss = chosen.profit < 0;
+    badgeCls = isLoss ? 'bad' : 'warn';
+    badgeTxt = isLoss ? 'Hold · Loss-Making Order' : 'Hold · Margin Below Target';
+    headline = isLoss
+      ? 'Upfront spend (' + usd(cash) + ') fits inside your cap (' + usd(facts.cash_limit - cash) + ' spare), but ' + usd(e.price) + '/' + unitSg + ' loses ' + usd(-chosen.profit) + ' (' + marginStr(chosen, e) + ' margin) — below your ' + (e.target / 100) + '% goal.'
+      : 'Upfront spend (' + usd(cash) + ') fits inside your cap (' + usd(facts.cash_limit - cash) + ' spare), but ' + usd(e.price) + '/' + unitSg + ' yields ' + marginStr(chosen, e) + ' margin — below your ' + (e.target / 100) + '% goal.';
+    advice = 'Keep the same supplier split and negotiate the selling price to ' + usd(chosen.floor) + '/' + unitSg + ' to reach your ' + (e.target / 100) + '% gross margin target.';
+  } else {
+    badgeCls = riskyUsed.length ? 'warn' : 'ok';
+    badgeTxt = riskyUsed.length
+      ? 'Hypothetical · Includes Excluded Supplier'
+      : (e ? 'Feasible · Cash & Margin Met' : 'Within Cap · Eligible to Discuss');
+    headline = e
+      ? 'Upfront spend ' + usd(cash) + ' (' + usd(facts.cash_limit - cash) + ' under cap) with ' + marginStr(chosen, e) + ' estimated gross margin — clearing your ' + (e.target / 100) + '% target.'
+      : 'Lowest valid restock requires ' + usd(cash) + ' upfront (including flat freight), leaving ' + usd(facts.cash_limit - cash) + ' spare under your cash cap.';
+    const riskNotes = (plan.risks || []).map(rk => {
+      const vn = st.vendors[rk.index].name;
+      return 'Single-supplier dependency: if ' + vn + ' runs out, remaining quotes cannot ' +
+        (rk.issue === 'margin' ? 'meet your margin target.' : rk.cash === null || rk.issue === 'supply' ? 'cover the unit gap.' : 'stay inside your cash cap.');
+    });
+    advice = riskNotes.length
+      ? riskNotes.join('\n')
+      : 'Confirm live stock and delivery timing in writing with the chosen supplier(s) before committing to the buyer.';
+  }
+
+  const top = document.createElement('div'); top.className = 'verdictTop';
+  const b = document.createElement('span'); b.className = 'vBadge ' + badgeCls; b.textContent = badgeTxt;
+  const tag = document.createElement('span'); tag.style.cssText = 'font-size:12px;color:#94a3b8'; tag.textContent = 'Live cent-level math';
+  top.append(b, tag);
+
+  const h = document.createElement('p'); h.className = 'vHeadline'; h.textContent = headline;
+  container.append(top, h);
+
+  if (riskyUsed.length) {
+    const rib = document.createElement('div'); rib.className = 'vRiskRibbon';
+    rib.textContent = 'Hypothetical risk warning: this split uses ' +
+      riskyUsed.map(v => v.name + ' (' + v.excludedReason + ')').join('; ') +
+      '. Re-verify compliance before replying to the buyer.';
+    container.append(rib);
+  }
+
+  // KPI Boxes
+  const kpis = document.createElement('div'); kpis.className = 'kpiGrid';
+  const k1 = document.createElement('div'); k1.className = 'kpiBox';
+  k1.innerHTML = '<small>Minimum New Cash Spend</small><strong></strong><span></span>';
+  k1.children[1].textContent = cash === null ? 'No cover' : usd(cash);
+  k1.children[2].textContent = cash === null ? 'Exceeds total eligible supply' : 'Includes goods + one-time freight';
+
+  const k2 = document.createElement('div'); k2.className = 'kpiBox';
+  if (e && chosen) {
+    k2.innerHTML = '<small>Estimated Order Profit</small><strong></strong><span></span>';
+    k2.children[1].textContent = usd(chosen.profit);
+    k2.children[2].textContent = marginStr(chosen, e) + ' margin (target ' + (e.target / 100) + '%)';
+  } else {
+    k2.innerHTML = '<small>Units to Restock</small><strong></strong><span></span>';
+    k2.children[1].textContent = gap + ' ' + plural(gap, unitSg, unit);
+    k2.children[2].textContent = 'Order ' + facts.need + ' minus ' + Math.min(facts.need, facts.available) + ' free stock';
+  }
+  kpis.append(k1, k2);
+  container.append(kpis);
+
+  // Split breakdown
+  const split = document.createElement('div'); split.className = 'splitList';
+  let boughtUnits = 0;
+  packs.forEach((n, i) => {
+    if (!n) return;
+    const q = facts.quotes[i];
+    const sub = n * q[1] + q[2];
+    boughtUnits += n * q[0];
+    const row = document.createElement('div'); row.className = 'splitRow';
+    const l = document.createElement('span');
+    l.textContent = st.vendors[i].name + ': ' + (q[0] === 1
+      ? ('buy ' + n + ' ' + plural(n, unitSg, unit))
+      : ('buy ' + n + ' ' + plural(n, 'carton', 'cartons') + ' (' + q[0] + '/' + 'carton)'));
+    const r = document.createElement('strong'); r.textContent = usd(sub);
+    row.append(l, r); split.append(row);
+  });
+  if (cash !== null) {
+    const ex = document.createElement('div'); ex.className = 'splitRow';
+    const l = document.createElement('span'); l.textContent = boughtUnits === 0 ? 'Sourcing plan' : 'Leftover carton surplus';
+    const extraUnits = boughtUnits - gap;
+    const r = document.createElement('strong'); r.textContent = boughtUnits === 0 ? 'Covered by free stock' : (extraUnits + ' ' + plural(extraUnits, unitSg, unit));
+    ex.append(l, r); split.append(ex);
+  }
+  container.append(split);
+
+  // Detailed financial ledger
+  if (e && chosen) {
+    const det = document.createElement('details'); det.className = 'vDetails';
+    const sum = document.createElement('summary'); sum.textContent = 'View full order profit ledger';
+    const body = document.createElement('div'); body.className = 'vDetailsBody';
+    const addL = (k, v, cls = '') => {
+      const r = document.createElement('div'); r.className = 'splitRow ' + cls;
+      const a = document.createElement('span'); a.textContent = k;
+      const b = document.createElement('strong'); b.textContent = v;
+      r.append(a, b); body.append(r);
+    };
+    addL('Gross order revenue', usd(e.revenue));
+    addL('Free stock used (' + e.stock + ' ' + plural(e.stock, unitSg, unit) + ')', usd(e.stock_cost));
+    addL('New supplier goods', usd(chosen.goods));
+    addL('One-time flat freight', usd(chosen.fees));
+    if (chosen.extra) addL('Reusable surplus credit', usd(e.reuse ? chosen.residual : 0));
+    addL('Estimated total cost', usd(chosen.cost));
+    addL('Estimated order profit', usd(chosen.profit) + ' · ' + marginStr(chosen, e), chosen.profit < 0 ? 'total neg' : 'total');
+    addL('Minimum price for ' + (e.target / 100) + '% margin', usd(chosen.floor) + ' / ' + unitSg);
+    det.append(sum, body);
+    container.append(det);
+  }
+
+  // Recommendation & interactive 1-click simulation buttons
+  const box = document.createElement('div'); box.className = 'vActionBox';
+  const bt = document.createElement('b'); bt.textContent = 'Recommended Action';
+  const bp = document.createElement('div'); bp.style.whiteSpace = 'pre-line'; bp.textContent = advice;
+  box.append(bt, bp);
+
+  const btnRow = document.createElement('div'); btnRow.className = 'vActionBtns';
+  if (!options.isCustom) {
+    if (e && chosen) {
+      if (chosen.affordable && !chosen.meets) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btnLight';
+        b.textContent = 'Try counteroffer ' + usd(chosen.floor) + '/' + unitSg + ' (hit margin target)';
+        b.onclick = () => { st.price = (chosen.floor / 100).toFixed(2); syncEditorFromState(); refreshWizardLive(); };
+        btnRow.append(b);
+      } else if (c?.scenario && toCents(+st.price) !== c.scenario.price) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btnLight';
+        b.textContent = 'Revert to buyer offer ' + usd(c.scenario.price);
+        b.onclick = () => { st.price = (c.scenario.price / 100).toFixed(2); syncEditorFromState(); refreshWizardLive(); };
+        btnRow.append(b);
+      }
+      if (c?.highlightReuse || chosen.extra > 0) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btnLight';
+        b.textContent = st.reuse
+          ? 'Switch back to conservative (zero surplus credit)'
+          : (chosen.extra === 0
+              ? 'Test whole-carton quote (credit leftover units as inventory)'
+              : 'Test crediting surplus units as reusable inventory');
+        b.onclick = () => { st.reuse = !st.reuse; syncEditorFromState(); refreshWizardLive(); };
+        btnRow.append(b);
+      }
+    }
+    if (!e && plan.alternative && plan.alternative.units > 0 && plan.alternative.units < facts.need) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btnLight';
+      b.textContent = 'Simulate partial delivery (' + plan.alternative.units + ' ' + plural(plan.alternative.units, unitSg, unit) + ')';
+      b.onclick = () => { st.need = String(plan.alternative.units); syncEditorFromState(); refreshWizardLive(); };
+      btnRow.append(b);
+    } else if (!e && c && +st.need !== c.raw.need) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btnLight';
+      b.textContent = 'Restore original quantity (' + c.raw.need + ' ' + unit + ')';
+      b.onclick = () => { st.need = String(c.raw.need); syncEditorFromState(); refreshWizardLive(); };
+      btnRow.append(b);
+    }
+  }
+  if (btnRow.children.length) box.append(btnRow);
+  container.append(box);
+}
+
+// =========================================================================
+// VIEW 2: 3-Step Interactive Agent Wizard
+// =========================================================================
+let curCaseIdx = 0;
+let curStep = 1;
+let wState = null;
+let wResult = null;
+let wChoice = 'ask';
+let pipeTimers = [];
+
+async function renderConflictCards(c) {
+  const area = $('conflictArea');
+  if (!c.conflictStock) { area.hidden = true; return; }
+  area.hidden = false;
+  $('conflictCards').replaceChildren();
+  const [lowS, highS] = c.conflictStock;
+  const baseFacts = {
+    need: c.raw.need,
+    cash_limit: c.raw.cash_limit,
+    quotes: Object.values(c.raw.quotes)
+  };
+  for (const [si, s] of [lowS, highS].entries()) {
+    const p = await post('/plan', { ...baseFacts, available: s });
+    const box = document.createElement('div');
+    box.className = 'conflictBox' + (p.decision === 'review' ? '' : ' stop');
+    const rem = baseFacts.cash_limit - p.cash;
+    box.innerHTML = '<b></b><strong></strong><span></span>';
+    box.children[0].textContent = (si === 0 ? 'If warehouse only has ' : 'If warehouse actually has ') + s + ' ' + c.unit;
+    box.children[1].textContent = usd(p.cash);
+    box.children[2].textContent = rem < 0
+      ? usd(-rem) + ' over cap (must buy ' + p.gap + ' ' + c.unit + ') · Hold'
+      : usd(rem) + ' under cap (buy ' + p.gap + ' ' + c.unit + ') · Feasible';
+    $('conflictCards').append(box);
+  }
+  let lo = lowS, hi = highS;
+  while (hi - lo > 1) {
+    const mid = Math.floor((lo + hi) / 2);
+    const t = await post('/plan', { ...baseFacts, available: mid });
+    if (t.decision === 'review') hi = mid; else lo = mid;
+  }
+  const lim = $('conflictLimit');
+  lim.replaceChildren();
+  const txt = document.createElement('span');
+  txt.textContent = 'Break-even threshold: warehouse must confirm at least ' + hi + ' free ' + c.unit + ' to stay inside your ' + usd(baseFacts.cash_limit) + ' cap.';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btnGhost';
+  btn.textContent = 'Assume ' + lowS + ' ' + c.unit + ' & test partial delivery →';
+  btn.onclick = () => {
+    wState.stock = String(lowS);
+    syncEditorFromState();
+    refreshWizardLive();
+  };
+  lim.append(txt, btn);
+}
+
+function paintSourceCitation(label, quoteText, highlights) {
+  const pop = $('sourcePop');
+  pop.replaceChildren();
+  const clean = quoteText.replace(/\n/g, ' | ');
+  const b = document.createElement('strong');
+  b.textContent = 'Source citation (' + label + '): ';
+  pop.append(b);
+  const terms = (highlights || []).filter(Boolean);
+  if (!terms.length) {
+    pop.append(document.createTextNode(clean));
+    pop.hidden = false;
+    return;
+  }
+  const spans = [];
+  for (const term of terms) {
+    const idx = clean.indexOf(term);
+    if (idx >= 0) spans.push([idx, idx + term.length]);
+  }
+  spans.sort((a, b) => a[0] - b[0]);
+  let pos = 0;
+  for (const [s, e] of spans) {
+    if (s < pos) continue;
+    if (s > pos) pop.append(document.createTextNode(clean.slice(pos, s)));
+    const mk = document.createElement('mark');
+    mk.textContent = clean.slice(s, e);
+    pop.append(mk);
+    pos = e;
+  }
+  if (pos < clean.length) pop.append(document.createTextNode(clean.slice(pos)));
+  pop.hidden = false;
+}
+
+function renderExtractTiles(c) {
+  const grid = $('extractGrid');
+  grid.replaceChildren();
+  $('sourcePop').hidden = true;
+  const ct = c.cites || {};
+  const capQuote = ct.capSource === 'customer' ? c.inbox.customer : c.inbox.inventory;
+  const tiles = [
+    { k: 'Buyer Quantity', v: (wState.need || 'Pending') + ' ' + c.unit, src: 'Inspect source line', quote: c.inbox.customer, hi: ct.need },
+    { k: 'Free Shelf Stock', v: wState.stock === '' ? 'Conflict (' + c.conflictStock[0] + ' vs ' + c.conflictStock[1] + ')' : (wState.stock + ' ' + c.unit), src: 'Inspect stock note', quote: c.inbox.inventory, hi: ct.stock },
+    { k: 'Upfront Cash Cap', v: wState.cap === '' ? 'Pending' : ('$' + Number(wState.cap).toFixed(2)), src: 'Inspect budget note', quote: capQuote, hi: ct.cap }
+  ];
+  tiles.forEach(t => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'extractTile';
+    d.innerHTML = '<small></small><strong></strong><em></em>';
+    d.children[0].textContent = t.k;
+    d.children[1].textContent = t.v;
+    d.children[2].textContent = t.src;
+    d.onclick = () => {
+      for (const el of grid.children) el.classList.remove('active');
+      d.classList.add('active');
+      paintSourceCitation(t.k, t.quote, t.hi);
+    };
+    grid.append(d);
+  });
+}
+
+function renderTraps(c) {
+  const list = $('trapList');
+  list.replaceChildren();
+  if (!c.traps.length) {
+    const ok = document.createElement('div'); ok.className = 'trapCard ok';
+    ok.innerHTML = '<p><strong>All supplier quotes passed verification:</strong> delivery dates, carton sizes, order limits, and flat freight terms are complete with no withdrawals detected.</p>';
+    list.append(ok);
+    return;
+  }
+  for (const t of c.traps) {
+    const card = document.createElement('div'); card.className = 'trapCard';
+    const top = document.createElement('div'); top.className = 'trapTop';
+    const nm = document.createElement('span'); nm.className = 'trapName'; nm.textContent = t.vendor;
+    const pl = document.createElement('span'); pl.className = 'trapPill'; pl.textContent = t.tag;
+    const p = document.createElement('p'); p.textContent = t.reason;
+    top.append(nm, pl); card.append(top, p); list.append(card);
+  }
+}
+
+function syncEditorFromState() {
+  $('edNeed').value = wState.need;
+  $('edStock').value = wState.stock;
+  $('edCap').value = wState.cap;
+  $('edMarginOn').checked = wState.marginOn;
+  $('edMarginFields').hidden = !wState.marginOn;
+  $('edPrice').value = wState.price;
+  $('edCost').value = wState.cost;
+  $('edTarget').value = wState.target;
+  $('edReuse').checked = wState.reuse;
+
+  const box = $('edVendors'); box.replaceChildren();
+  const specs = [['Units/pack', false], ['Pack $', true], ['Freight $', true], ['Min packs', false], ['Max packs', false]];
+  wState.vendors.forEach((v, vi) => {
+    const row = document.createElement('div');
+    row.className = 'vEditRow' + (v.checked ? '' : ' off');
+    const top = document.createElement('div'); top.className = 'vEditTop';
+    const lbl = document.createElement('label');
+    const chk = document.createElement('input'); chk.type = 'checkbox'; chk.checked = v.checked;
+    chk.onchange = () => {
+      v.checked = chk.checked;
+      row.classList.toggle('off', !v.checked);
+      grid.querySelectorAll('input').forEach(inp => inp.disabled = !v.checked);
+      if (warn) warn.textContent = v.checked
+        ? 'Hypothetical risk: originally excluded (' + v.excludedReason + '). Re-verify compliance before confirming.'
+        : 'Excluded: ' + v.excludedReason;
+      refreshWizardLive();
+    };
+    const nm = document.createElement('span'); nm.textContent = v.name;
+    lbl.append(chk, nm); top.append(lbl); row.append(top);
+
+    const grid = document.createElement('div'); grid.className = 'vEditFields';
+    specs.forEach(([label, isMoney], fi) => {
+      const fl = document.createElement('label');
+      const ft = document.createElement('span'); ft.textContent = label;
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.min = isMoney ? 0 : 1; inp.step = isMoney ? 0.01 : 1;
+      inp.value = v.vals[fi]; inp.disabled = !v.checked; inp.dataset.field = 'v-' + vi + '-' + fi;
+      inp.oninput = () => { v.vals[fi] = inp.value; refreshWizardLive(); };
+      fl.append(ft, inp); grid.append(fl);
+    });
+    row.append(grid);
+
+    let warn = null;
+    if (v.excludedReason) {
+      warn = document.createElement('div'); warn.className = 'vEditWarn';
+      warn.textContent = v.checked
+        ? 'Hypothetical risk: originally excluded (' + v.excludedReason + '). Re-verify compliance before confirming.'
+        : 'Excluded: ' + v.excludedReason;
+      row.append(warn);
+    }
+    box.append(row);
+  });
+}
+
+function updateDecisionLock() {
+  const canAccept = !!(wResult && wResult.ok && wResult.plan.decision === 'review');
+  const verified = $('humanVerified').checked;
+  $('humanVerified').disabled = !(wResult && wResult.ok);
+  if (!wResult || !wResult.ok) $('humanVerified').checked = false;
+
+  const btnAcc = $('btnAccept');
+  btnAcc.disabled = !(canAccept && $('humanVerified').checked);
+  if (!wResult || !wResult.ok) {
+    $('acceptHint').textContent = 'Resolve missing or conflicting terms first';
+  } else if (!canAccept) {
+    $('acceptHint').textContent = 'Locked: current order fails cash, supply, or margin check';
+  } else if (!verified) {
+    $('acceptHint').textContent = 'Tick the verification box above to unlock';
+  } else if (wResult.riskyUsed.length) {
+    $('acceptHint').textContent = 'Caution: uses originally excluded supplier';
+  } else {
+    $('acceptHint').textContent = 'Unlocked — ready to prepare reply note';
+  }
+  if (btnAcc.disabled && wChoice === 'review') wChoice = 'ask';
+  for (const card of $('decisionCards').querySelectorAll('.choiceCard')) {
+    card.classList.toggle('selected', card.dataset.val === wChoice);
+  }
+}
+
+async function refreshWizardLive() {
+  const c = CASES[curCaseIdx];
+  wResult = await computeState(wState, c);
+  document.querySelectorAll('#tunerBody input').forEach(inp => {
+    const k = inp.dataset.field || inp.id;
+    inp.classList.toggle('invalid', wResult.badFields?.has(k));
+  });
+  renderExtractTiles(c);
+  paintVerdictCard($('step2Verdict'), wResult, wState, c);
+  paintVerdictCard($('step3Verdict'), wResult, wState, c);
+  $('humanVerified').checked = false;
+  $('savedNote').textContent = '';
+  $('copyNoteBtn').hidden = $('dlNoteBtn').hidden = true;
+  updateDecisionLock();
+}
+
+function setWizardStep(step, animatePipe = false) {
+  curStep = step;
+  for (const pill of document.querySelectorAll('.stepPill')) {
+    const s = Number(pill.dataset.step);
+    pill.classList.toggle('active', s === step);
+    pill.classList.toggle('done', s < step);
+  }
+  $('wizStep1').hidden = step !== 1;
+  $('wizStep2').hidden = step !== 2;
+  $('wizStep3').hidden = step !== 3;
+
+  pipeTimers.forEach(clearTimeout); pipeTimers = [];
+  if (step === 2 && animatePipe) {
+    const stages = ['pipe1', 'pipe2', 'pipe3'];
+    stages.forEach(id => $(id).classList.add('entering'));
+    stages.forEach((id, idx) => {
+      pipeTimers.push(setTimeout(() => $(id).classList.remove('entering'), 70 + idx * 280));
+    });
+  } else {
+    ['pipe1', 'pipe2', 'pipe3'].forEach(id => $(id).classList.remove('entering'));
+  }
+  window.scrollTo(0, 0);
+}
+
+function selectAgentCase(idx) {
+  curCaseIdx = idx;
+  const c = CASES[idx];
+  for (const ch of $('agentCases').children) ch.classList.toggle('active', Number(ch.dataset.idx) === idx);
+
+  $('w1Story').textContent = c.story;
+  $('w1Customer').textContent = c.inbox.customer;
+  $('w1Inventory').textContent = c.inbox.inventory;
+  $('w1Vendors').replaceChildren();
+  for (const v of c.inbox.vendors) {
+    const item = document.createElement('div'); item.className = 'vendorMsgItem';
+    const b = document.createElement('strong'); b.textContent = v.name;
+    const s = document.createElement('span'); s.textContent = v.line;
+    item.append(b, s); $('w1Vendors').append(item);
+  }
+
+  wState = buildInitialState(c);
+  wChoice = 'ask';
+  $('decisionNote').value = '';
+  $('tunerBody').hidden = true;
+  $('tunerArrow').textContent = 'Expand ▾';
+
+  renderTraps(c);
+  renderConflictCards(c);
+  syncEditorFromState();
+  refreshWizardLive();
+  setWizardStep(1, false);
+}
+
+CASES.forEach((c, idx) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'caseChip'; b.dataset.idx = idx; b.textContent = c.tab;
+  b.onclick = () => selectAgentCase(idx);
+  $('agentCases').append(b);
+});
+
+for (const pill of document.querySelectorAll('.stepPill')) {
+  pill.onclick = () => setWizardStep(Number(pill.dataset.step), false);
+}
+$('runAgentBtn').onclick = () => setWizardStep(2, true);
+$('replayPipe').onclick = () => setWizardStep(2, true);
+$('backTo1').onclick = () => setWizardStep(1, false);
+$('goTo3').onclick = () => setWizardStep(3, false);
+$('backTo2').onclick = () => setWizardStep(2, false);
+$('nextCaseBtn').onclick = () => selectAgentCase((curCaseIdx + 1) % CASES.length);
+
+$('tunerToggle').onclick = () => {
+  const open = $('tunerBody').hidden;
+  $('tunerBody').hidden = !open;
+  $('tunerArrow').textContent = open ? 'Collapse ▴' : 'Expand ▾';
+};
+$('resetOrder').onclick = () => {
+  wState = buildInitialState(CASES[curCaseIdx]);
+  syncEditorFromState();
+  refreshWizardLive();
+};
+
+$('edNeed').oninput = () => { wState.need = $('edNeed').value; refreshWizardLive(); };
+$('edStock').oninput = () => { wState.stock = $('edStock').value; refreshWizardLive(); };
+$('edCap').oninput = () => { wState.cap = $('edCap').value; refreshWizardLive(); };
+$('edMarginOn').onchange = () => {
+  wState.marginOn = $('edMarginOn').checked;
+  $('edMarginFields').hidden = !wState.marginOn;
+  refreshWizardLive();
+};
+$('edPrice').oninput = () => { wState.price = $('edPrice').value; refreshWizardLive(); };
+$('edCost').oninput = () => { wState.cost = $('edCost').value; refreshWizardLive(); };
+$('edTarget').oninput = () => { wState.target = $('edTarget').value; refreshWizardLive(); };
+$('edReuse').onchange = () => { wState.reuse = $('edReuse').checked; refreshWizardLive(); };
+
+$('humanVerified').onchange = updateDecisionLock;
+for (const card of $('decisionCards').querySelectorAll('.choiceCard')) {
+  card.onclick = () => { if (card.disabled) return; wChoice = card.dataset.val; updateDecisionLock(); };
+}
+
+$('genNoteBtn').onclick = () => {
+  const c = CASES[curCaseIdx];
+  const labels = { ask: 'Ask for clarification', hold: 'Hold this order', review: 'Proceed to fulfill' };
+  const lines = [
+    '[Offerdesk Decision Note] ' + c.item + ' — ' + c.buyer,
+    'Founder decision: ' + labels[wChoice] + ' (' + ($('humanVerified').checked ? 'terms verified by human' : 'not yet verified') + ')',
+    'Order terms: ' + (wState.need || 'TBD') + ' ' + c.unit + ' requested · ' + (wState.stock || 'TBD') + ' ' + c.unit + ' free · Cash cap ' + (wState.cap ? usd(toCents(+wState.cap)) : 'TBD')
+  ];
+  if (wResult?.ok) {
+    const p = wResult.plan;
+    const ch = p.economics ? p.economics.plans[p.economics.selected] : null;
+    const usedPacks = ch ? ch.packs : p.packs;
+    const usedCash = ch ? ch.cash : p.cash;
+    lines.push('Restock plan: ' + p.gap + ' ' + plural(p.gap, c.unitSg, c.unit) + ' needed · Upfront spend ' + (usedCash === null ? 'No cover' : usd(usedCash)));
+    const parts = usedPacks.map((n, i) => {
+      if (!n) return '';
+      const sz = +wState.vendors[i].vals[0];
+      return sz === 1
+        ? (wState.vendors[i].name + ' x ' + n + ' ' + plural(n, c.unitSg, c.unit))
+        : (wState.vendors[i].name + ' x ' + n + ' ' + plural(n, 'carton', 'cartons') + ' (' + sz + '/carton)');
+    }).filter(Boolean);
+    if (parts.length) lines.push('Supplier split: ' + parts.join(' + '));
+    if (p.economics && ch) {
+      const extraTag = ch.extra > 0 ? (' · ' + (p.economics.reuse ? 'reusable surplus credited' : 'surplus cost charged to order')) : '';
+      lines.push('Economics: ' + usd(p.economics.price) + '/' + c.unitSg + ' · Est. profit ' + usd(ch.profit) + ' (' + marginStr(ch, p.economics) + ')' + extraTag);
+    }
+    if (wResult.riskyUsed.length) {
+      lines.push('[RISK WARNING] Plan includes originally excluded supplier(s): ' + wResult.riskyUsed.map(v => v.name + ' (' + v.excludedReason + ')').join('; '));
+    }
+  }
+  if ($('decisionNote').value.trim()) lines.push('Founder note: ' + $('decisionNote').value.trim());
+  $('savedNote').textContent = lines.join('\n');
+  $('copyNoteBtn').hidden = $('dlNoteBtn').hidden = false;
+  $('copyNoteBtn').textContent = 'Copy Note';
+};
+
+$('copyNoteBtn').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('savedNote').textContent);
+    $('copyNoteBtn').textContent = 'Copied ✓';
+  } catch {
+    $('copyNoteBtn').textContent = 'Select text above to copy';
+  }
+};
+function flashBtn(btn, doneLabel, restLabel) {
+  btn.textContent = doneLabel;
+  clearTimeout(btn._ft);
+  btn._ft = setTimeout(() => { btn.textContent = restLabel; }, 2000);
+}
+
+$('dlNoteBtn').onclick = () => {
+  const f = new Blob([$('savedNote').textContent + '\n'], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = 'Offerdesk-Decision-Note.txt';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  flashBtn($('dlNoteBtn'), 'Saved ✓', 'Download .txt');
+};
+
+// =========================================================================
+// VIEW 3: Standalone Own-Order Calculator
+// =========================================================================
+let cVendors = [
+  { name: 'Supplier A', vals: ['', '', '0', '1', ''] },
+  { name: 'Supplier B', vals: ['', '', '0', '1', ''] }
+];
+let lastCustomComp = null;
+let lastCustomState = null;
+
+function renderCustomVendors() {
+  const box = $('cVendors'); box.replaceChildren();
+  const specs = [['Units/pack', false], ['Pack $', true], ['Freight $', true], ['Min packs', false], ['Max packs', false]];
+  cVendors.forEach((v, vi) => {
+    const row = document.createElement('div'); row.className = 'vEditRow';
+    const top = document.createElement('div'); top.className = 'vEditTop';
+    const nm = document.createElement('input'); nm.type = 'text'; nm.value = v.name;
+    nm.style.cssText = 'max-width:210px;padding:5px 9px;font-weight:650';
+    nm.placeholder = 'Supplier name';
+    nm.oninput = () => { v.name = nm.value || ('Supplier ' + (vi + 1)); recalcCustom(); };
+    top.append(nm);
+    if (cVendors.length > 1) {
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'btnGhost';
+      del.style.cssText = 'padding:3px 9px;font-size:12px'; del.textContent = 'Remove';
+      del.onclick = () => { cVendors.splice(vi, 1); renderCustomVendors(); recalcCustom(); };
+      top.append(del);
+    }
+    row.append(top);
+
+    const grid = document.createElement('div'); grid.className = 'vEditFields';
+    specs.forEach(([lbl, isMoney], fi) => {
+      const fl = document.createElement('label');
+      const ft = document.createElement('span'); ft.textContent = lbl;
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.min = isMoney ? 0 : 1; inp.step = isMoney ? 0.01 : 1;
+      inp.value = v.vals[fi];
+      inp.oninput = () => { v.vals[fi] = inp.value; recalcCustom(); };
+      fl.append(ft, inp); grid.append(fl);
+    });
+    row.append(grid);
+    box.append(row);
+  });
+  $('cAddVendor').hidden = cVendors.length >= 3;
+}
+
+function buildCustomNoteText() {
+  if (!lastCustomComp?.ok || !lastCustomState) return '';
+  const st = lastCustomState, p = lastCustomComp.plan;
+  const ch = p.economics ? p.economics.plans[p.economics.selected] : null;
+  const usedPacks = ch ? ch.packs : p.packs;
+  const usedCash = ch ? ch.cash : p.cash;
+  const lines = [
+    '[Offerdesk Custom Order Summary]',
+    'Order terms: ' + st.need + ' units requested · ' + st.stock + ' units free · Cash cap ' + usd(toCents(+st.cap)),
+    'Restock plan: ' + p.gap + ' units needed · Upfront spend ' + (usedCash === null ? 'No cover' : usd(usedCash))
+  ];
+  const parts = usedPacks.map((n, i) => {
+    if (!n) return '';
+    const sz = +st.vendors[i].vals[0];
+    return sz === 1
+      ? (st.vendors[i].name + ' x ' + n + ' ' + plural(n, 'unit', 'units'))
+      : (st.vendors[i].name + ' x ' + n + ' ' + plural(n, 'carton', 'cartons') + ' (' + sz + '/carton)');
+  }).filter(Boolean);
+  if (parts.length) lines.push('Supplier split: ' + parts.join(' + '));
+  if (p.economics && ch) {
+    const extraTag = ch.extra > 0 ? (' · ' + (p.economics.reuse ? 'reusable surplus credited' : 'surplus cost charged to order')) : '';
+    lines.push('Economics: ' + usd(p.economics.price) + '/unit · Est. profit ' + usd(ch.profit) + ' (' + marginStr(ch, p.economics) + ')' + extraTag);
+  }
+  const memo = $('cMemo').value.trim();
+  if (memo) lines.push('Source memo:\n' + memo);
+  return lines.join('\n');
+}
+
+async function recalcCustom() {
+  const activeV = cVendors.filter(v => v.vals.some((x, i) => (i !== 2 && i !== 3) && x.trim() !== ''));
+  if (!$('cNeed').value && !$('cStock').value && !$('cCap').value && !activeV.length) {
+    lastCustomComp = null; lastCustomState = null;
+    $('cExportBox').hidden = true;
+    $('cVerdict').replaceChildren();
+    const top = document.createElement('div'); top.className = 'verdictTop';
+    const b = document.createElement('span'); b.className = 'vBadge info'; b.textContent = 'Ready for Input';
+    top.append(b);
+    const h = document.createElement('p'); h.className = 'vHeadline';
+    h.textContent = 'Enter buyer quantity, free stock, cash cap, and at least one supplier quote to compute the optimal restock plan instantly.';
+    $('cVerdict').append(top, h);
+    return;
+  }
+  const st = {
+    need: $('cNeed').value,
+    stock: $('cStock').value,
+    cap: $('cCap').value,
+    marginOn: $('cMarginOn').checked,
+    price: $('cPrice').value,
+    cost: $('cCost').value,
+    target: $('cTarget').value,
+    reuse: $('cReuse').checked,
+    vendors: (activeV.length ? activeV : [cVendors[0]]).map(v => ({
+      name: v.name || 'Supplier', checked: true, excludedReason: '', vals: v.vals
+    }))
+  };
+  const comp = await computeState(st, { unit: 'units', unitSg: 'unit' });
+  lastCustomComp = comp; lastCustomState = st;
+  $('cExportBox').hidden = !comp.ok;
+  $('cCopyNote').textContent = 'Copy Note';
+  paintVerdictCard($('cVerdict'), comp, st, { unit: 'units', unitSg: 'unit' }, { isCustom: true });
+}
+
+$('cCopyNote').onclick = async () => {
+  const txt = buildCustomNoteText();
+  if (!txt) return;
+  try {
+    await navigator.clipboard.writeText(txt);
+    $('cCopyNote').textContent = 'Copied ✓';
+  } catch {
+    $('cCopyNote').textContent = 'Use Download .txt';
+  }
+};
+$('cDlNote').onclick = () => {
+  const txt = buildCustomNoteText();
+  if (!txt) return;
+  const f = new Blob([txt + '\n'], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = 'Offerdesk-Custom-Summary.txt';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  flashBtn($('cDlNote'), 'Saved ✓', 'Download .txt');
+};
+
+$('cAddVendor').onclick = () => {
+  if (cVendors.length < 3) {
+    cVendors.push({ name: 'Supplier ' + String.fromCharCode(65 + cVendors.length), vals: ['', '', '0', '1', ''] });
+    renderCustomVendors(); recalcCustom();
+  }
+};
+$('cFillDemo').onclick = () => {
+  $('cNeed').value = '50'; $('cStock').value = '12'; $('cCap').value = '120';
+  $('cPrice').value = '4.20'; $('cCost').value = '2.00'; $('cTarget').value = '25';
+  $('cReuse').checked = false;
+  cVendors = [
+    { name: 'Morning Packaging', vals: ['10', '28.00', '5.00', '1', '4'] },
+    { name: 'Creek Wholesale', vals: ['1', '3.50', '0.00', '1', '15'] }
+  ];
+  renderCustomVendors(); recalcCustom();
+};
+$('cClear').onclick = () => {
+  $('cNeed').value = $('cStock').value = $('cCap').value = $('cPrice').value = $('cCost').value = $('cTarget').value = $('cMemo').value = '';
+  $('cMarginOn').checked = false; $('cReuse').checked = false; $('cMarginBox').hidden = true;
+  cVendors = [{ name: 'Supplier A', vals: ['', '', '0', '1', ''] }, { name: 'Supplier B', vals: ['', '', '0', '1', ''] }];
+  renderCustomVendors(); recalcCustom();
+};
+$('cMarginOn').onchange = () => { $('cMarginBox').hidden = !$('cMarginOn').checked; recalcCustom(); };
+$('cReuse').onchange = recalcCustom;
+for (const id of ['cNeed', 'cStock', 'cCap', 'cPrice', 'cCost', 'cTarget']) $(id).oninput = recalcCustom;
+
+// Initialize all 3 views cleanly
+renderCompare(0);
+selectAgentCase(0);
+renderCustomVendors();
+recalcCustom();
+</script>
+</body>
+</html>

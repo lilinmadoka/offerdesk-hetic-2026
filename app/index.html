@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offerdesk · Order review</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#0f172a;--green:#1d4ed8;--muted:#64748b;--line:#e2e8f0;--wash:#f8fafc}
+body{margin:0;background:var(--wash);color:var(--ink);font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main,header{width:min(1160px,92%);margin:auto}header,.bar,.brand,.spread,.numbers{display:flex;align-items:center;gap:12px}header,.spread,.bar{justify-content:space-between}header{padding:20px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;font-size:21px;letter-spacing:-.03em;gap:9px;color:#0f172a}
+svg{color:var(--green)}.tag,h3{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:1.1px;text-transform:uppercase}.tag{color:var(--green)}
+h1,h2,h3,p{margin:0}h1{font-weight:800;font-size:clamp(30px,3.6vw,44px);line-height:1.15;letter-spacing:-.03em;color:#0f172a}h2{font-size:18.5px;font-weight:750;letter-spacing:-.02em}h3{color:var(--muted);margin-bottom:12px}
+.bar{padding:28px 0 24px}.bar p{margin-top:6px}.sub,footer{font-size:13px;color:var(--muted)}.columns{display:grid;grid-template-columns:1.58fr 1fr;gap:20px;align-items:start}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:23px}section+section{margin-top:16px}
+#material{font:18px/1.55 Georgia,serif;margin:14px 0;white-space:pre-wrap;overflow-wrap:anywhere}mark{background:#ffebaa;color:inherit;padding:2px 0}
+button,select,textarea,input{font:inherit;color:inherit;border:1px solid #bfcac5;border-radius:7px;background:#fff;padding:9px 11px;min-width:0;max-width:100%}
+select,button{cursor:pointer;font-size:14px;font-weight:600}select{padding-right:28px}button{background:var(--green);border-color:var(--green);color:white}button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:default}.plain{padding:5px 9px;background:transparent;color:var(--green);border-color:var(--line);font-size:12px}textarea{width:100%;resize:vertical;min-height:120px;margin:12px 0}
+label, .th{font-size:13px;color:var(--muted)}.numbers{margin:16px 0 22px;align-items:end}.numbers label{flex:1}input[type=number],input[type=text]{width:100%;font-variant-numeric:tabular-nums;color:var(--ink);font-size:15px;padding:8px;margin-top:4px}
+.row{display:grid;grid-template-columns:1.3fr repeat(5,1fr);gap:7px;align-items:center;margin-top:6px}.row input{margin:0;padding:7px 5px}.row label{font-weight:600;color:var(--ink);overflow-wrap:anywhere}.row :disabled{background:#f3f4f1;color:#7e8986}
+input[type=checkbox]{accent-color:var(--green);vertical-align:middle}.divider{border-top:1px solid var(--line);margin:18px 0 14px}.aside{background:linear-gradient(155deg,#0b1220 0%,#162238 100%);color:white;border-color:#1e293b}.aside h3,.aside .sub{color:#94a3b8}.aside .divider{border-color:#334155}.amount{font:800 38px/1.25 Inter,-apple-system,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.aside .status{color:#6ee7b7;font-size:16px;font-weight:650}.status.hold{color:#fbbf24}
+#split{font-variant-numeric:tabular-nums;line-height:1.9;overflow-wrap:anywhere}#summary{margin-top:10px;white-space:pre-line;overflow-wrap:anywhere}#message{color:#8a430b;margin-top:8px}#decision{margin-top:16px;display:grid;gap:11px}#decision select{width:100%}footer{padding:18px 0 32px}#check{display:flex;align-items:start;gap:8px;font-size:14px;color:var(--ink)}#saved{white-space:pre-wrap;overflow-wrap:anywhere} [hidden]{display:none!important}
+@media(max-width:860px){.columns{grid-template-columns:1fr}.bar{align-items:start;flex-direction:column}section{padding:17px}.row{gap:4px}.th{font-size:11px}.row input[type=number]{font-size:13px;padding:8px 2px;appearance:textfield}.row input::-webkit-inner-spin-button{appearance:none}.numbers{gap:6px}.tag{font-size:10px}.brand{font-size:19px}}
+
+#material.lines{font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;display:grid;gap:4px}
+.sourceLine{display:flex;gap:10px;padding:5px 8px;border-radius:5px}
+.sourceLine b{font:12px/1.9 ui-monospace,monospace;color:var(--muted);flex:none}
+.sourceLine.active{background:#fff1bc}
+.related{background:#eff6ff}
+.ref{padding:1px 5px;font:600 11px/1.45 ui-monospace,monospace;background:#eff6ff;color:var(--green);border:0;border-radius:4px;white-space:nowrap;vertical-align:middle}
+#causes{font-size:13px;color:#b45309;overflow-wrap:anywhere}
+#causes div{margin-top:8px;padding:7px 10px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px}
+#next{margin-top:16px;padding:12px 14px;color:#f1f5f9;background:rgba(255,255,255,.06);border:1px solid rgba(148,163,184,.25);border-radius:9px;font-size:14px}
+#next h3{margin:0 0 4px;color:#93c5fd}
+#saved{padding:12px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:var(--wash)}
+#saved:empty{display:none}
+#vendors label{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+#vendors input[type=checkbox]{margin-right:4px}
+#manualNames{display:block;margin:8px 0 12px}
+#new{margin:0 0 18px}
+#action{display:flex;gap:8px;flex-wrap:wrap}
+#decision{min-width:0}
+@media(max-width:520px){main,header{width:94%}.row{grid-template-columns:1.25fr repeat(5,minmax(0,1fr))}.row label{font-size:12px}.numbers label{font-size:12px}.row label span{max-width:100%}.sourceLine{padding:4px 2px}.amount{font-size:36px}section{padding:14px}}
+
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar button,.toolbar select{padding:8px 12px;font-weight:600;font-size:14px;border-radius:8px}
+.toolbar button.plain{background:white}
+.toolbar select{max-width:218px}
+#material .origin{display:block;font:11px/1.5 ui-monospace,monospace;color:var(--muted);letter-spacing:.1px;margin:1px 0 2px}
+.sourceLine span{min-width:0}
+#new,#study{margin:0 0 18px}
+#new textarea{min-height:170px;font-size:14px}
+#new .toolbar,#study .toolbar{margin:12px 0}
+.upload{background:var(--wash);padding:16px;border:1px dashed #8baca3;border-radius:10px;margin:14px 0 8px}
+.upload input{border:none;padding:0;background:none}
+.upload input::file-selector-button{padding:7px 10px;margin-right:10px;border-radius:6px;border:1px solid #b7c5c0;background:white;cursor:pointer}
+#activity{font-size:13px;color:var(--green);overflow-wrap:anywhere}
+#study .sub{max-width:84ch;margin:6px 0}
+#study .spread{flex-wrap:wrap}
+#trialMessage{color:#7a4713}
+#timer{font:600 16px ui-monospace,monospace;color:var(--green)}
+#paper input{margin:5px 0 12px}
+#paper label{display:block}
+#paper select{width:100%;margin-bottom:12px}
+#trialResult{margin-top:10px;white-space:pre-wrap}
+#study summary{font-size:14px;cursor:pointer;color:var(--green)}
+#manualSheet .numbers{flex-wrap:wrap;align-items:start;gap:12px}
+#manualSheet .numbers label{flex-basis:80px}
+#trialSubmit{width:100%;margin-top:14px}
+@media(max-width:1100px){.bar{align-items:start;flex-direction:column}.toolbar select{max-width:100%}}
+@media(max-width:520px){.toolbar{gap:7px}.toolbar button,.toolbar select{padding:8px;font-size:13px}.toolbar select{max-width:100%}#study .spread{align-items:start}#study #timer{font-size:14px}}
+
+#pricing{padding:18px 22px}
+#pricing .numbers{margin:12px 0}
+#pricing .numbers input{background:#f7f9f5}
+#pricing .spread{flex-wrap:wrap;gap:7px}
+#pricing select{font-weight:500;font-size:14px;width:100%;margin:6px 0 11px}
+#pricing .toggle{display:flex;align-items:center;gap:7px;color:var(--ink);font-size:14px;font-weight:600}
+#pricing .toggle input{width:16px;height:16px;margin:0}
+#assumptions{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+#compare{margin:14px 0 0;width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+#compare td,#compare th{padding:9px 6px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#compare th{font-size:12px;font-weight:500;color:var(--muted)}
+#compare td:first-child,#compare th:first-child{text-align:left}
+#compare tr.pick{background:#eff6ff;color:#1e3a8a;font-weight:650}
+#compare td small{display:block;font-size:12px;font-weight:400}
+#compareWrap .sub{margin-top:8px}
+#ledger{border-top:1px solid #334155;margin-top:14px;padding-top:15px}
+#ledger .spread{margin-top:5px;font-size:14px;font-variant-numeric:tabular-nums}
+#ledger .total{border-top:1px solid #334155;margin-top:10px;padding-top:10px;font-size:17px;color:#6ee7b7}
+#ledger .negative{color:#fbbf24}
+#follow{white-space:pre-line}#counter,#tryQuantity{margin:10px 0 0;color:#0f172a;background:#ffffff;border:0;padding:8px 12px}
+#pricing .help{margin-top:7px}
+#marginPrompt{font-size:13px;color:var(--muted);margin-top:5px}
+@media(max-width:580px){
+#pricing{padding:14px 11px}#compare{font-size:12px;table-layout:fixed}
+#compare td,#compare th{padding:8px 2px}#compare th{font-size:11px}
+#compare th:first-child{width:32%}#compare td small{font-size:10px}
+#pricing .numbers input{width:100%}#pricing .numbers label{min-width:0}
+#pricing .numbers input::-webkit-inner-spin-button{appearance:none}
+}
+#review>div{min-width:0}
+#scenarioPanel{overflow-wrap:anywhere}
+#whatIf summary{cursor:pointer;font-size:19px;letter-spacing:-.5px;font-weight:650;color:var(--green)}
+#scenarioCount{float:right;padding:6px 0}
+#whatIf[open] summary{margin-bottom:5px}
+#axes{margin:15px 0 6px}
+.axis{display:grid;grid-template-columns:minmax(112px,1.3fr) 1fr 1fr;align-items:center;gap:8px;border-top:1px solid var(--line);padding:8px 0}
+.axis label{display:flex;align-items:center;gap:5px;font-weight:600;color:var(--ink);min-width:0}
+.axis input[type=number]{margin:0;padding:6px 8px}
+.axis input:disabled{background:var(--wash);border-color:transparent}
+.trace{grid-column:1/-1;font-size:12px;color:var(--muted)}
+#outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
+.outcome{padding:14px;background:#ecfdf5;border:1px solid #a7f3d0;color:#047857;border-radius:10px;display:grid;align-content:start;gap:6px;font-size:13px}
+.outcome.stop{background:#fffbeb;border:1px solid #fde68a;color:#b45309}
+.outcome strong{font:800 24px/1.15 Inter,-apple-system,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.outcome b{font-size:14px}
+#advice{font-size:14px;margin-top:14px}
+#advice:empty{display:none}
+@media(max-width:550px){#outcomes{grid-template-columns:1fr}.axis{gap:4px}.axis input[type=number]{padding:6px 3px;appearance:textfield}.axis input::-webkit-inner-spin-button{appearance:none}#scenarioCount{float:none;display:block}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><path d="M3 9 15 3 27 9 15 15Z M3 15 15 21 27 15 M3 21 15 27 27 21"/></svg>Offerdesk</div><span class="tag" id="mode">Local workspace</span></header>
+<main>
+<div class="bar"><div><h1>Can we fill this order?</h1><p class="sub">Built for 1–3 person product studios and small wholesale distributors: check free stock, compare supplier restock quotes and decide whether to accept a B2B buyer's order.</p></div><div class="toolbar" id="nav"><select id="pick" aria-label="Order example" disabled></select><button id="importOpen" disabled>New order</button><button id="trialOpen" class="plain" disabled>Timed review</button></div></div>
+<section id="study" hidden>
+  <div class="spread"><h2 id="trialTitle">Timed review</h2><span id="timer"></span><button class="plain" id="exitStudy">Back to orders</button></div>
+  <div id="setup">
+    <p class="sub"><strong>Your role:</strong> You run a small physical-goods studio or wholesale distributor supplying retail shops, cafés, and pop-up markets, with no ERP or purchasing team. A B2B buyer emails an urgent order; you use your free warehouse stock first, cover any shortfall from 1–3 upstream suppliers in whole packs, and stay within your upfront cash cap.</p>
+    <p class="sub">Four fictional orders, two per method. Read the prepared evidence and find the minimum purchase, including fees. Use free stock first. Count only active offers that can arrive on time. Work in USD and whole packs.</p>
+    <p class="sub">For manual tasks you can use a calculator or spreadsheet. For assisted tasks check the draft before deciding. Report the cheapest split even when it exceeds the budget. Choose Hold if it is too expensive. Choose Discuss fulfillment if affordable.</p>
+    <div class="toolbar"><label>Sequence <select id="sequence"><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+      <label>Assistance <select id="assist"><option value="replay">Saved Qwen draft · offline</option><option value="live" disabled>Live Qwen · 2 requests</option></select></label></div>
+    <p class="sub">Timing starts when each order opens. Switching tabs does not pause the clock. Results stay in this tab until downloaded. Replay excludes model waiting time. Live sends only the fictional packet to Groq.</p>
+    <label><input type="checkbox" id="familiar"> I have seen these tasks before.</label>
+  </div>
+  <div class="toolbar"><button id="startTrial">Start task 1 of 4</button><button id="skipTrial" class="plain" hidden>End task without answer</button><button class="plain" id="exportTrial" hidden>Download results</button></div>
+  <div id="trialMessage" role="status"></div><div class="sub" id="trialResult"></div>
+</section>
+<div class="columns" id="paper" hidden><section><h3>Source material</h3><div id="paperText"></div></section>
+<section id="manualSheet"><h2>Your calculation</h2><p class="sub">Enter a zero for each unused vendor. Stock gap = buyer units minus free stock; New spend = cheapest goods + one-time fee per used vendor.</p>
+<form id="paperForm">
+<div class="numbers"><label>Stock gap<input type="number" id="userGap" required min="0"></label><label>New spend ($)<input type="number" id="userCash" required min="0" step=".01"></label></div>
+<h3>Packs to buy</h3><div id="userSplit" class="numbers"></div>
+<label>Decision<select id="userChoice" required><option value="">Choose one</option><option value="hold">Hold this order</option><option value="review">Discuss fulfillment</option></select></label>
+<button type="submit">Submit manual answer</button></form></section></div>
+<section id="new" hidden><h2>New order</h2><p class="sub" id="privacy"></p><div class="upload"><div class="toolbar"><input aria-label="Order files" type="file" id="files" multiple accept=".txt,.md,.eml,.csv,.tsv"><button id="demo" class="plain">Load sample files</button></div>
+<p class="sub">Up to 8 files · 128 KiB each · UTF-8 TXT, MD, CSV, TSV or plain-text EML. Email attachments are skipped. Use one SKU. Selecting files replaces the preview.</p><div id="activity" role="status"></div></div>
+<label for="text">Check this preview before extraction. Redact names, addresses and signatures. Editing removes file references.</label><textarea id="text" aria-label="Order text" maxlength="4000"></textarea><label id="manualNames">Vendor names, separated by commas<input type="text" id="names" placeholder="Maple, Cedar"></label><div id="action"><button id="useSample" hidden>Review saved sample</button><button id="send">Extract with Qwen</button><button id="manual" class="plain">Enter terms manually</button></div><p id="message" role="status"></p></section>
+<div class="columns" id="review" hidden>
+<div><section id="scenarioPanel">
+<details id="whatIf">
+<summary><span>Compare scenarios</span><span class="tag" id="scenarioCount">What if?</span></summary>
+<p class="sub">Try two values per variable. All other terms follow the order below. Scenarios never change the order.</p>
+<div id="axes"></div>
+<div id="outcomes" aria-live="polite"></div>
+<p id="advice"></p>
+</details>
+</section>
+<section id="pricing">
+<div class="spread"><h2>Order margin</h2><label class="toggle"><input type="checkbox" id="enableMargin">Check profitability</label></div>
+<p id="marginPrompt">Cash only · add your selling price, stock cost and target to check margin.</p>
+<div id="assumptions" hidden>
+<p id="termsOrigin" class="sub"></p>
+<div class="numbers">
+<label>Sale $ / unit<input id="salePrice" type="number" required min=".01" step=".01" placeholder="USD"></label>
+<label>Stock cost $ / unit<input id="stockCost" type="number" min="0" required step=".01" placeholder="USD"></label>
+<label>Target margin %<input id="targetPct" type="number" min="0" max="99.99" required step=".01" placeholder="%"></label>
+</div>
+<label>Purchase priority<select id="priority">
+<option value="target">Least cash that meets the target</option>
+<option value="cash">Lowest cash outlay</option>
+<option value="cost">Highest order profit within cap</option>
+<option value="extras">Fewest extra units within cap</option>
+</select></label>
+<label class="toggle"><input id="reuse" type="checkbox">I can reuse the surplus</label>
+<p class="sub help" id="policy"></p>
+<div id="compareWrap" hidden>
+<table id="compare"><thead><tr><th>Plan · packs</th><th>Cash</th><th>Extra</th><th>Profit</th><th>Margin</th></tr></thead><tbody id="variants"></tbody></table>
+<p class="sub">Highlighted plan follows your priority. Includes single-vendor options. Only essential packs are compared.</p></div>
+</div></section>
+<section><div class="spread"><span class="tag">Order file</span><span id="source" class="sub"></span></div><div id="material"></div><p id="cite" class="sub"></p></section>
+<section><div class="spread"><h2>Check the inputs</h2><button id="reset" class="plain">Reset to AI draft</button></div>
+<div id="fields"><div class="numbers"><label>Buyer units<input id="need" type="number" min="1" required></label><label>Free stock<input id="stock" type="number" min="0" required></label><label>Cash cap ($)<input id="cap" type="number" min="0" step=".01" required></label></div>
+<div class="divider"></div><h3>Vendor quotes · USD</h3>
+<div class="row th"><span>Use</span><span>Units / pk</span><span>$ / pk</span><span>Fee $</span><span>Min pk</span><span>Max pk</span></div><div id="vendors"></div></div><div id="causes"></div>
+<p class="sub" style="margin-top:14px">Verify each price and arrival date. Unchecked quotes are excluded. Missing terms in the draft may default to on-time delivery, one pack minimum and zero fees.</p>
+</section></div>
+<div><section class="aside" aria-live="polite"><h3 id="cashTitle">Minimum new spend · estimate</h3><div class="amount" id="amount"></div><p class="status" id="status"></p><div class="divider"></div><div id="split"></div><p id="summary" class="sub"></p><div id="ledger" hidden></div><div hidden id="next"><h3>What to verify</h3><div id="follow"></div><button id="tryQuantity" hidden></button><button id="counter" hidden></button></div></section>
+<section><h2>Your decision</h2><p class="sub">No message or purchase will be sent.</p><div id="decision">
+<label id="check"><input type="checkbox" id="verified">I checked quantities, budget, supplier terms and any margin assumptions.</label>
+<select id="choice" aria-label="Decision"><option>Ask for clarification</option><option>Hold this order</option><option>Discuss fulfillment</option></select>
+<input id="why" type="text" aria-label="Reason" placeholder="What should we confirm next?">
+<button id="trialSubmit" hidden>Submit assisted answer</button><button id="save">Create review note</button><p id="saved" role="status"></p><button class="plain" id="download" hidden>Download note</button></div></section></div>
+</div>
+<footer>Single SKU · USD. Margin is an estimate before taxes, overhead and unlisted costs. Verify arrival dates separately. Download your note before editing or leaving this page.</footer>
+</main>
+<script src="/workspace.js"></script>
+<script src="/scenarios.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const usd = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+const cents = x => Math.round(x*100);
+let samples, current, draft, rows, revision=0, ready=false, totals;
+async function post(path, value){
+  const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(value)});
+  const data=await response.json();
+  if (!response.ok) throw new Error(data.error || 'Local service unavailable.');
+  return data;
+}
+function focusLine(number){
+  const target=$('material').children[number-1];
+  if(!target)return;
+  for(const line of $('material').children) line.classList.toggle('active',line===target);
+  if(target.getBoundingClientRect().top<0||target.getBoundingClientRect().bottom>innerHeight) target.scrollIntoView({block:'center'});
+}
+function linkSource(container,number){
+  if(Array.isArray(number)){for(const line of number)linkSource(container,line);return}
+  if(!number)return;
+  const ref=document.createElement('button');
+  ref.className='ref'; ref.textContent='L'+number; ref.type='button';
+  ref.setAttribute('aria-label','View source line '+number);
+  ref.onclick=e=>{e.preventDefault();focusLine(number)};
+  container.append(' ',ref);
+}
+function sourceFile(entry){
+  const {raw,text}=entry,src=raw.sources||{};
+  const showLines=!!raw.sources||!!entry.locations||(entry.manual&&!entry.scenario);
+  $('material').classList.toggle('lines',showLines);
+  $('material').replaceChildren();
+  if(showLines){
+    const lines=text.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    lines.forEach((line,i)=>{
+      const row=document.createElement('div'),num=document.createElement('b'),span=document.createElement('span');
+      row.className='sourceLine';num.textContent='L'+(i+1);span.textContent=line;
+      originLabel(span,entry.locations?.[i]);
+      row.append(num,span);$('material').append(row);
+    });
+    focusLine(Array.isArray(src.need)?src.need.at(-1):src.need);
+    $('cite').textContent=entry.manual?'Manual entry · imported locally.':'Select a line reference to check the original text. References describe the AI draft, including after you edit it.';
+  }else if(entry.manual){
+    $('material').textContent=text;
+    $('cite').textContent=entry.scenario?'Fictional planning example. Edit the assumptions to compare options.':'Manual entry. No text has been sent to a model.';
+  }else{
+    const start=text.indexOf(raw.need_source);
+    const mark=document.createElement('mark');
+    mark.textContent=raw.need_source;
+    $('material').replaceChildren(text.slice(0,start),mark,text.slice(start+raw.need_source.length));
+    $('cite').textContent='Highlighted by AI for buyer quantity. Check that it refers to the customer, especially when a vendor has a minimum.';
+  }
+  document.querySelectorAll('.numbers .ref').forEach(el=>el.remove());
+  for(const [id,field] of [['need','need'],['stock','available'],['cap','cash_limit']]){
+    const input=$(id),label=input.parentElement;
+    linkSource(label,src[field]);label.append(input);
+  }
+}
+function load(entry){
+  current=entry;
+  $('new').hidden=true;
+  $('review').hidden=false;
+  $('source').textContent=entry.scenario&&entry.manual?'Illustrative terms':entry.manual?'Manual · local':entry.live ? 'Qwen · '+entry.tokens+' tokens · '+entry.seconds+'s' : 'Qwen3.8 27B · saved output';
+  $('reset').textContent=entry.scenario?'Reset example':entry.manual?'Clear entries':'Reset to AI draft';
+  loadPricing(entry);
+  const {raw}=entry;
+  sourceFile(entry);
+  $('need').value=raw.need??'';
+  $('stock').value=raw.available??'';
+  $('cap').value=raw.cash_limit==null?'':(raw.cash_limit/100).toFixed(2);
+  $('vendors').replaceChildren();
+  rows=Object.keys(raw.quotes).sort().map(name=>{
+    const quote=raw.quotes[name];
+    const div=document.createElement('div');
+    div.className='row';
+    const label=document.createElement('label');
+    const use=document.createElement('input');
+    use.type='checkbox'; use.checked=entry.manual||!!quote;
+    const vendor=document.createElement('span');
+    vendor.textContent=name; label.append(use,vendor);
+    linkSource(label,raw.sources?.quotes?.[name]); div.append(label);
+    const inputs=['units per pack','pack price','fixed fee','minimum packs','maximum packs'].map((field,i)=>{
+      const input=document.createElement('input');
+      const money=i===1||i===2;
+      input.type='number'; input.min=money?0:1; input.step=money?0.01:1;
+      input.setAttribute('aria-label',name+' '+field);
+      input.disabled=!use.checked; input.required=true;
+      if(quote&&quote[i]!=null) input.value=money?(quote[i]/100).toFixed(2):quote[i];
+      div.append(input);return input;
+    });
+    use.oninput=()=>inputs.forEach(input=>input.disabled=!use.checked);
+    $('vendors').append(div);
+    return {name,use,inputs};
+  });
+  $('why').value='';
+  draft=null;
+  initScenarios(entry);
+  recalculate();
+}
+function controls(){
+  $('trialSubmit').disabled=!ready||!$('verified').checked||$('choice').selectedIndex===0;
+  $('verified').disabled=!ready;
+  $('choice').options[2].disabled=!ready||!$('verified').checked||totals?.decision!=='review';
+  if($('choice').selectedIndex===2&&$('choice').options[2].disabled) $('choice').selectedIndex=0;
+  $('saved').textContent=''; $('download').hidden=true;
+  $('save').disabled=!!$('outcomes').getAttribute('aria-busy')||(!ready&&$('choice').selectedIndex===2)||$('status').textContent==='Checking inputs…';
+}
+function guidance(message){
+  $('next').hidden=!message;$('follow').textContent=message;
+}
+function exclusions(){
+  $('causes').replaceChildren();
+  if(current.raw.stock_math){
+    const info=document.createElement('div');
+    info.textContent='Free stock · on hand − quarantined + released · draft '+current.raw.stock_math;
+    linkSource(info,current.raw.sources.available);
+    $('causes').append(info);
+  }
+  if(current.raw.calculation){
+    const info=document.createElement('div');
+    info.textContent='Buyer quantity · original draft · '+current.raw.calculation;
+    linkSource(info,current.raw.sources.need);
+    $('causes').append(info);
+  }
+  for(const {use,name} of rows){
+    const originalName=current.raw.names?.[name];
+    if(typeof originalName==='string'){
+      const div=document.createElement('div');
+      div.textContent='Check supplier name · '+originalName+' → '+name;
+      linkSource(div,current.raw.sources.quotes?.[name]);
+      $('causes').append(div);
+    }
+    if(use.checked)for(const formula of current.raw.conversions?.[name]||[]){
+      const div=document.createElement('div');
+      div.textContent=name+' · draft conversion · '+formula;
+      linkSource(div,current.raw.sources.quotes[name]);
+      $('causes').append(div);
+    }
+    const waiver=current.raw.adjustments?.[name];
+    if(use.checked&&waiver){
+      const div=document.createElement('div');
+      div.textContent=name+' · draft shipping correction · '+usd(waiver.old)+' → $0.00. Verify the waiver.';
+      linkSource(div,waiver.line);
+      $('causes').append(div);
+    }
+    const recovered=current.raw.recovered?.[name];
+    const pending=current.raw.pending?.[name];
+    if(use.checked&&(pending||recovered)){
+      const div=document.createElement('div');
+      div.textContent=name+' · '+(pending?pending+'. Fill verified terms or uncheck to exclude.':
+        'Local reading of the original quote suggests a maximum of '+recovered+' packs. Verify the count.');
+      linkSource(div,current.raw.sources?.quotes?.[name]);
+      $('causes').append(div);
+    }
+    if(use.checked)continue;
+    const reason=current.raw.reasons?.[name];
+    const label={withdrawn:'Quote withdrawn. Request a valid replacement.',size:'Pack size unknown. Confirm units per pack.',arrival:'Arrival unconfirmed. Ask for a delivery guarantee.'}[reason];
+    const div=document.createElement('div');
+    div.textContent=name+' excluded · '+(current.raw.timing?.[name]||label||'Verify availability and terms before using this offer.');
+    $('causes').append(div);
+  }
+}
+async function recalculate(){
+  const turn=++revision;
+  ready=false; totals=null; $('verified').checked=false; $('choice').selectedIndex=0;
+  $('why').value='';
+  $('tryQuantity').hidden=true;
+  guidance('');exclusions();clearPricing();
+  compareScenarios();
+  $('amount').textContent='—'; $('split').replaceChildren(); $('summary').textContent='';
+  $('status').className='status hold'; $('status').textContent='Checking inputs…';
+  controls();
+  try{
+    const issues=inputIssues();
+    if(issues.length)throw new Error(issues.join('\n'));
+    const facts=orderFacts();
+    if($('enableMargin').checked)facts.economics=pricingInputs(facts);
+    if(!active&&!facts.economics)facts.alternative=true;
+    const result=await post('/plan',facts);
+    if(turn!==revision)return;
+    totals=result;
+    const {gap,cash,packs,decision}=result;
+    $('amount').textContent=cash===null?'No cover':usd(cash);
+    const delta=facts.cash_limit-cash;
+    $('status').textContent=cash===null?'Hold · insufficient supply':delta>=0?'Within cap · '+usd(delta)+' left':'Hold · '+usd(-delta)+' over cap';
+    $('status').className='status '+decision;
+    const line=(a,b)=>{
+      const row=document.createElement('div'), v=document.createElement('strong');
+      row.className='spread'; v.textContent=b; row.append(a,v); $('split').append(row);
+    };
+    line('Stock gap',gap+' units');
+    let units=0;
+    packs.forEach((n,i)=>{
+      if(!n) return;
+      const [size,price,fee]=facts.quotes[i];
+      units+=n*size;
+      line(rows[i].name+' · '+n+' pack'+(n===1?'':'s')+' × '+size, usd(n*price+fee));
+    });
+    if(cash!==null)line('Extra units purchased',String(units-gap));
+    if(result.economics){
+      renderPricing(result);
+    }else{
+      $('summary').textContent=cash===null?'Ask about more stock or a later delivery.':gap===0?'Free stock covers the order.':'Includes one fixed fee per used vendor.';
+      const now=$('amount').textContent+' · '+$('status').textContent;
+      if(draft!==null && now!==draft) $('summary').textContent+=' Initial estimate: '+draft+'.';
+      if(draft===null)draft=now;
+      if(cash===null) guidance('Even at maximum supply, '+result.shortfall+' more unit'+(result.shortfall===1?' is':'s are')+' needed. Confirm additional capacity or reduce the order.');
+      else if(result.increase) guidance('Negotiate a '+usd(result.increase)+' reduction or ask for approval to spend '+usd(cash)+'.');
+      else if(result.risks?.length) guidance(result.risks.map(r=>'Without '+rows[r.index].name+', '+(r.cash===null?'supply falls short.':'the cheapest alternative costs '+usd(r.cash)+'.')).join(' '));
+      else guidance(gap?'An alternative exists within budget if a selected vendor drops out. Confirm arrival before replying.':'Confirm the stock is still unreserved before replying.');
+    }
+    if(result.alternative){
+      const alt=result.alternative;
+      const packs=alt.packs.map((n,i)=>n?rows[i].name+' × '+n:'').filter(Boolean);
+      const suggestion=alt.units?
+        'If the buyer agrees to a smaller order, the cap covers up to '+alt.units+' unit'+(alt.units===1?'':'s')+
+        ' for '+usd(alt.cash)+' in new spending ('+(packs.length?'packs · '+packs.join(', '):'stock only')+
+        '). This leaves '+alt.remaining+' unfilled. Confirm the revised quantity and margin first.':
+        'No positive quantity fits this cap. Check the lot minimum and available stock.';
+      guidance($('follow').textContent+'\n\n'+suggestion);
+      if(alt.units){
+        const button=$('tryQuantity');
+        button.textContent='Compare '+alt.units+' vs '+facts.need+' units';
+        button.hidden=false;
+        button.onclick=()=>compareQuantity(facts.need,alt.units);
+      }
+    }
+    ready=true; controls();
+  }catch(error){
+    if(turn!==revision)return;
+    $('status').textContent='Review needed';
+    $('summary').textContent=error.message; controls();
+    if(draft===null)draft='awaiting confirmation';
+  }
+}
+$('fields').oninput=recalculate;
+$('pricing').oninput=recalculate;
+$('reset').onclick=()=>load(current);
+$('decision').oninput=controls;
+$('save').onclick=()=>{
+  if(!ready&&$('choice').selectedIndex===2)return;
+  $('saved').textContent=[$('choice').value, $('verified').checked?'Inputs checked':'Inputs unconfirmed',
+    'Order '+($('need').value||'?')+' · Free stock '+($('stock').value||'?')+' · Cap '+($('cap').value?usd(cents(+$('cap').value)):'unconfirmed'),
+    $('amount').textContent+' · '+$('status').textContent,noteLines('split'),pricingNote(),
+    ready?$('follow').textContent:$('summary').textContent,$('causes').innerText,$('why').value.trim(),reviewReferences(current),scenarioNote()].filter(Boolean).join('\n');
+  $('download').hidden=false;
+};
+$('download').onclick=()=>{
+  const file=new Blob([$('saved').textContent+'\n'],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(file);a.download='order-review.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('pick').onchange=()=>{
+  if(['live','manual'].includes($('pick').value)){
+    revision++; $('review').hidden=true; $('new').hidden=false;
+    $('message').textContent=''; $('text').focus();
+  }else load(samples[+$('pick').value]);
+};
+function showNew(entry){
+  load(entry);
+  const prior=$('pick').querySelector('option[value="current"]');
+  if(prior)prior.remove();
+  const option=new Option('Current order','current',true,true);
+  $('pick').add(option,0); option.disabled=true;
+}
+$('manual').onclick=()=>{
+  const names=$('names').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean);
+  const text=$('text').value.trim();
+  if(!text||!names.length||names.length>3||new Set(names).size!==names.length){
+    $('message').textContent='Enter order text and one to three distinct vendor names.';return;
+  }
+  showNew({manual:true,text,locations:localMap,raw:{quotes:Object.fromEntries(names.map(n=>[n,null]))}});
+};
+$('send').onclick=async()=>{
+  const text=$('text').value.trim();
+  if(!text){$('message').textContent='Enter the buyer request, available stock, cash cap and quotes.';return}
+  busy(true);
+  $('message').textContent='Reading with Qwen3.8 27B…';
+  try{
+    const result=await post('/extract',{text,locations:localMap});
+    showNew({...result,live:true,text,locations:localMap});
+  }catch(error){$('message').textContent=error.message}
+  finally{busy(false)}
+};
+fetch('/examples').then(res=>res.json()).then(data=>{
+  setupWorkspace(data);
+  samples=data.examples;
+  samples.push({...packets.demo,title:'River Market · pricing',scenario:{price:340,unit_cost:200,target:2500},pitch:true});
+  $('mode').textContent=data.live?'Local · Live available':'Offline replay';
+  samples.forEach((item,i)=>$('pick').add(new Option(item.title,i)));
+  $('pick').add(new Option(data.live?'+ New order':'+ Manual order',data.live?'live':'manual'));
+  $('send').hidden=!data.live;
+  $('privacy').textContent='One SKU, USD. Put each source or quote on a separate line. '+(data.live?'Use redacted or fictional text. Extract sends the order text to Groq once. Names below are for manual entry only.':'Offline mode. Enter your own terms or start with a saved AI example.');
+  const navigate=()=>{
+    if(active||$('pick').disabled)return;
+    if(!$('study').hidden)exitStudy();
+    const selected=samples.findIndex(item=>location.hash==='#pitch'?item.pitch:
+      location.hash==='#scenarios'?item.title==='Conflicting counts':
+      location.hash==='#margin'?item.scenario&&item.manual:item.title==='Withdrawn quote');
+    $('pick').value=String(Math.max(0,selected));load(samples[+$('pick').value]);
+    if(location.hash==='#timed')openStudy();
+    if(location.hash==='#files')$('importOpen').click();
+    if(location.hash==='#sample')showNew(packets.demo);
+  };
+  window.addEventListener('hashchange',navigate);
+  navigate();
+}).catch(()=>{$('mode').textContent='Start app.py and open its local URL'});
+</script>
+</body></html>

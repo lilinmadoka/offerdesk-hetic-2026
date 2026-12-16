@@ -1,0 +1,396 @@
+[
+  {
+    "title": "Minimum vs. demand",
+    "text": "Customer email — Please reserve 52 jars for our opening.\nInventory — 50 on shelf, 6 already allocated.\nFinance — Cash cap $41.99.\nElm: minimum 15 jars at $2.40 each, maximum 60, one $6 freight charge.\nPine: $5 per jar, up to 7 jars, free freight.",
+    "raw": {
+      "quotes": {
+        "Elm": [
+          1,
+          240,
+          600,
+          15,
+          60
+        ],
+        "Pine": [
+          1,
+          500,
+          0,
+          1,
+          7
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 2,
+        "cash_limit": 3,
+        "quotes": {
+          "Elm": 4,
+          "Pine": 5
+        }
+      },
+      "reasons": {},
+      "need": 52,
+      "available": 44,
+      "cash_limit": 4199,
+      "need_source": "Customer email — Please reserve 52 jars for our opening."
+    }
+  },
+  {
+    "title": "Arrival guarantee",
+    "text": "PO 407 · 46 mugs required by Thursday.\nFree stock: 17 mugs. Limit $105.\nDune: ships Thursday, arrival not guaranteed. $1 per mug, up to 90.\nClay: guaranteed Wednesday delivery. Boxes of 6 cost $19 each, up to 4 boxes, flat freight $3.\nReed: guaranteed Thursday delivery. Single mugs $5 each, only 8 left. No delivery charge.",
+    "raw": {
+      "quotes": {
+        "Dune": null,
+        "Clay": [
+          6,
+          1900,
+          300,
+          1,
+          4
+        ],
+        "Reed": [
+          1,
+          500,
+          0,
+          1,
+          8
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 2,
+        "cash_limit": 2,
+        "quotes": {
+          "Dune": 3,
+          "Clay": 4,
+          "Reed": 5
+        }
+      },
+      "reasons": {
+        "Dune": "arrival"
+      },
+      "need": 46,
+      "available": 17,
+      "cash_limit": 10500,
+      "need_source": "PO 407 · 46 mugs required by Thursday."
+    }
+  },
+  {
+    "title": "Wholesale soap · 中文",
+    "text": "客户邮件：本次订购 71 件香皂。\n盘点记录：现有 44 件，预留 8 件，可用 36 件。\n财务：本次新增采购最多花 90 美元。\n松林：每箱 8 件，每箱 18 美元，最少 2 箱，最多 4 箱，整单运费 4 美元。\n清溪：每件 3 美元，最多 6 件，包邮。",
+    "raw": {
+      "quotes": {
+        "松林": [
+          8,
+          1800,
+          400,
+          2,
+          4
+        ],
+        "清溪": [
+          1,
+          300,
+          0,
+          1,
+          6
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 2,
+        "cash_limit": 3,
+        "quotes": {
+          "松林": 4,
+          "清溪": 5
+        }
+      },
+      "reasons": {},
+      "need": 71,
+      "available": 36,
+      "cash_limit": 9000,
+      "need_source": "客户邮件：本次订购 71 件香皂。"
+    }
+  },
+  {
+    "title": "Withdrawn quote",
+    "text": "Buyer needs 27 candles. Spend at most $80.\nWarehouse: 7 available now.\nNorth (Monday): 5 per box, $10 per box, max 9 boxes.\nNorth (Tuesday): Monday's offer is withdrawn. We have no replacement yet.\nVale: $9 per carton, max 10 cartons. Carton size unconfirmed.\nLark: $3 each, only 19 single candles available, no fees.",
+    "raw": {
+      "quotes": {
+        "North": null,
+        "Vale": null,
+        "Lark": [
+          1,
+          300,
+          0,
+          1,
+          19
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 2,
+        "cash_limit": 1,
+        "quotes": {
+          "North": 4,
+          "Vale": 5,
+          "Lark": 6
+        }
+      },
+      "reasons": {
+        "North": "withdrawn",
+        "Vale": "size"
+      },
+      "need": 27,
+      "available": 7,
+      "cash_limit": 8000,
+      "need_source": "Buyer needs 27 candles. Spend at most $80."
+    }
+  },
+  {
+    "title": "Stock covers order",
+    "text": "Purchase request 82: buyer wants 16 notebooks.\nStock: 26 on hand, 3 damaged plus 5 set aside for another order.\nCash limit: $15.\nFern: $3.60 per single notebook, maximum 30, no freight.\nCove: up to 7 packs of 3, $8 per pack, $2 flat fee.",
+    "raw": {
+      "quotes": {
+        "Fern": [
+          1,
+          360,
+          0,
+          1,
+          30
+        ],
+        "Cove": [
+          3,
+          800,
+          200,
+          1,
+          7
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 2,
+        "cash_limit": 3,
+        "quotes": {
+          "Fern": 4,
+          "Cove": 5
+        }
+      },
+      "reasons": {},
+      "need": 16,
+      "available": 18,
+      "cash_limit": 1500,
+      "need_source": "Purchase request 82: buyer wants 16 notebooks."
+    }
+  },
+  {
+    "title": "Three vendors",
+    "text": "Client order: 100 tote bags.\nFree stock 43 bags. Cash ceiling $165.\nLime: $2.60 each, minimum 20 units, up to 38, $4 flat fee.\nRose: 10 bags per pack, $29 per pack, maximum 4 packs, $3 flat fee.\nMint: single bags $3.50 each, only 6 in stock, free shipping.",
+    "raw": {
+      "quotes": {
+        "Lime": [
+          1,
+          260,
+          400,
+          20,
+          38
+        ],
+        "Rose": [
+          10,
+          2900,
+          300,
+          1,
+          4
+        ],
+        "Mint": [
+          1,
+          350,
+          0,
+          1,
+          6
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 2,
+        "cash_limit": 2,
+        "quotes": {
+          "Lime": 3,
+          "Rose": 4,
+          "Mint": 5
+        }
+      },
+      "reasons": {},
+      "need": 100,
+      "available": 43,
+      "cash_limit": 16500,
+      "need_source": "Client order: 100 tote bags."
+    }
+  },
+  {
+    "title": "Budget pending",
+    "text": "Buyer asks for 24 tumblers for Monday.\nInventory: 4 units free.\nFinance: spending approval is pending. No cash limit has been specified.\nLake: $2.50 per tumbler, up to 35, delivery guaranteed Sunday, free shipping.",
+    "raw": {
+      "quotes": {
+        "Lake": [
+          1,
+          250,
+          0,
+          1,
+          35
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 2,
+        "quotes": {
+          "Lake": 4
+        }
+      },
+      "reasons": {},
+      "need": 24,
+      "available": 4,
+      "cash_limit": null,
+      "need_source": "Buyer asks for 24 tumblers for Monday."
+    }
+  },
+  {
+    "title": "Conflicting counts",
+    "text": "Buyer: 32 bags needed.\nStock report 09:00: available stock 12 bags.\nSecond stock report 09:00: available stock 28 bags. Reports conflict and neither is approved.\nBudget $30.\nPond: $4 per bag, maximum 40 bags, free shipping.",
+    "raw": {
+      "quotes": {
+        "Pond": [
+          1,
+          400,
+          0,
+          1,
+          40
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "cash_limit": 4,
+        "quotes": {
+          "Pond": 5
+        }
+      },
+      "reasons": {},
+      "need": 32,
+      "available": null,
+      "cash_limit": 3000,
+      "need_source": "Buyer: 32 bags needed."
+    }
+  },
+  {
+    "title": "Minimum order · revised",
+    "text": "Order 37. Stock snapshot: on hand 44, of which reserved 12, available 32. Cap $49.99. A: must buy 20 pieces or more at $2.15 each, max 100, plus $7 shipping. B: $9.50 per piece, max 4. No other costs.",
+    "raw": {
+      "quotes": {
+        "A": [
+          1,
+          215,
+          700,
+          20,
+          100
+        ],
+        "B": [
+          1,
+          950,
+          0,
+          1,
+          4
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 1,
+        "cash_limit": 1,
+        "quotes": {
+          "A": 1,
+          "B": 1
+        }
+      },
+      "reasons": {},
+      "need": 37,
+      "available": 32,
+      "cash_limit": 4999,
+      "need_source": "Order 37. Stock snapshot: on hand 44, of which reserved 12, available 32. Cap $49.99. A: must buy 20 pieces or more at $2.15 each, max 100, plus $7 shipping. B: $9.50 per piece, max 4. No other costs."
+    }
+  },
+  {
+    "title": "Three quotes · revised",
+    "text": "Buyer wants 86 units by June 15. 19 on hand, 6 reserved elsewhere. Cap $385. A: $4.44 per unit, min 30 max 55, freight $32. B: $57 per 12-pack, max 5 packs, fee $8. C: $25 per 5-pack, max 12 packs, $3 freight. All deliver June 14.",
+    "raw": {
+      "quotes": {
+        "A": [
+          1,
+          444,
+          3200,
+          30,
+          55
+        ],
+        "B": [
+          12,
+          5700,
+          800,
+          1,
+          5
+        ],
+        "C": [
+          5,
+          2500,
+          300,
+          1,
+          12
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 1,
+        "cash_limit": 1,
+        "quotes": {
+          "A": 1,
+          "B": 1,
+          "C": 1
+        }
+      },
+      "reasons": {},
+      "need": 86,
+      "available": 13,
+      "cash_limit": 38500,
+      "need_source": "Buyer wants 86 units by June 15. 19 on hand, 6 reserved elsewhere. Cap $385. A: $4.44 per unit, min 30 max 55, freight $32. B: $57 per 12-pack, max 5 packs, fee $8. C: $25 per 5-pack, max 12 packs, $3 freight. All deliver June 14."
+    }
+  },
+  {
+    "title": "Missing pack limit",
+    "text": "Need 18 pieces before July 8. Available 6, incoming 12 on July 9. Limit $75. A: sold in packs of 4 at $18 per pack, max 4 packs. Dispatch by July 7. No arrival guarantee. B guarantees delivery July 7 but has only 11 pieces, $4 each.",
+    "raw": {
+      "quotes": {
+        "A": null,
+        "B": [
+          1,
+          400,
+          0,
+          1,
+          null
+        ]
+      },
+      "sources": {
+        "need": 1,
+        "available": 1,
+        "cash_limit": 1,
+        "quotes": {
+          "A": 1,
+          "B": 1
+        }
+      },
+      "reasons": {
+        "A": "arrival",
+        "B": "incomplete"
+      },
+      "need": 18,
+      "available": 6,
+      "cash_limit": 7500,
+      "need_source": "Need 18 pieces before July 8. Available 6, incoming 12 on July 9. Limit $75. A: sold in packs of 4 at $18 per pack, max 4 packs. Dispatch by July 7. No arrival guarantee. B guarantees delivery July 7 but has only 11 pieces, $4 each."
+    }
+  }
+]

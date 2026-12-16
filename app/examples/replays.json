@@ -1,0 +1,188 @@
+[
+  {
+    "title": "Split purchase",
+    "text": "Client needs 103 items. On hand 44 including 9 damaged and 12 allocated to other orders, in separate bins. Cash $320. A: 7 per pack at $24 per pack, min 4 max 7, delivery fee $21. B: 9 per pack at $34, min 2 max 8, delivery $6. C: single units $4.35 each, max 18, free shipping.",
+    "raw": {
+      "need_source": "103 items",
+      "need": 103,
+      "available": 23,
+      "cash_limit": 32000,
+      "quotes": {
+        "A": [
+          7,
+          2400,
+          2100,
+          4,
+          7
+        ],
+        "B": [
+          9,
+          3400,
+          600,
+          2,
+          8
+        ],
+        "C": [
+          1,
+          435,
+          0,
+          1,
+          18
+        ]
+      }
+    }
+  },
+  {
+    "title": "Minimum order",
+    "text": "Order 37. Stock snapshot: on hand 44, of which reserved 12, available 32. Cap $49.99. A: must buy 20 pieces or more at $2.15 each, max 100, plus $7 shipping. B: $9.50 per piece, max 4. No other costs.",
+    "raw": {
+      "need_source": "must buy 20 pieces or more",
+      "need": 20,
+      "available": 32,
+      "cash_limit": 4999,
+      "quotes": {
+        "A": null,
+        "B": [
+          1,
+          950,
+          0,
+          0,
+          4
+        ]
+      }
+    }
+  },
+  {
+    "title": "Delivery deadline",
+    "text": "Need 60 pieces by Friday. Free stock 14. Limit $200. A can ship 50 on Friday at $2 each but transit takes 2 days. B guarantees Thursday delivery, boxes of 8 at $29 per box with $6 freight, min 2 max 6 boxes.",
+    "raw": {
+      "need_source": "Need 60 pieces",
+      "need": 60,
+      "available": 14,
+      "cash_limit": 20000,
+      "quotes": {
+        "A": null,
+        "B": [
+          8,
+          2900,
+          600,
+          2,
+          6
+        ]
+      }
+    }
+  },
+  {
+    "title": "Missing quote",
+    "text": "Buyer wants 86 units by June 15. 19 on hand, 6 reserved elsewhere. Cap $385. A: $4.44 per unit, min 30 max 55, freight $32. B: $57 per 12-pack, max 5 packs, fee $8. C: $25 per 5-pack, max 12 packs, $3 freight. All deliver June 14.",
+    "raw": {
+      "need_source": "86 units",
+      "need": 86,
+      "available": 13,
+      "cash_limit": 38500,
+      "quotes": {
+        "A": null,
+        "B": [
+          12,
+          5700,
+          800,
+          1,
+          5
+        ],
+        "C": [
+          5,
+          2500,
+          300,
+          1,
+          12
+        ]
+      }
+    }
+  },
+  {
+    "title": "Incoming stock",
+    "text": "Need 18 pieces before July 8. Available 6, incoming 12 on July 9. Limit $75. A: sold in packs of 4 at $18 per pack, max 4 packs. Dispatch by July 7. No arrival guarantee. B guarantees delivery July 7 but has only 11 pieces, $4 each.",
+    "raw": {
+      "need_source": "Need 18 pieces",
+      "need": 18,
+      "available": 6,
+      "cash_limit": 7500,
+      "quotes": {
+        "A": null,
+        "B": [
+          1,
+          400,
+          0,
+          11,
+          11
+        ]
+      }
+    }
+  },
+  {
+    "title": "Two order IDs",
+    "text": "订单编号 T17 需要 24 件，另一笔订单 T71 需要 42 件。只处理 T17。可用库存 9 件，现金上限 120 美元。A 每箱 5 件，每箱 35 美元，最多 4 箱，运费 5 美元。B 每件 6.80 美元，最多 12 件，运费 1 美元。",
+    "raw": {
+      "need_source": "需要 24 件",
+      "need": 24,
+      "available": 9,
+      "cash_limit": 12000,
+      "quotes": {
+        "A": [
+          5,
+          3500,
+          500,
+          1,
+          4
+        ],
+        "B": [
+          1,
+          680,
+          100,
+          1,
+          12
+        ]
+      }
+    }
+  },
+  {
+    "title": "Expired offer",
+    "text": "Order 30 pieces. Available 8. Max new spend $160. A quoted $4/unit up to 30 units on Monday. Tuesday update from A: Monday quote void, replacement pending. B offers $40/carton, up to 8 cartons. No carton size stated.",
+    "raw": {
+      "need_source": "Order 30 pieces",
+      "need": 30,
+      "available": 8,
+      "cash_limit": 16000,
+      "quotes": {
+        "A": null,
+        "B": null
+      }
+    }
+  },
+  {
+    "title": "Reserved stock",
+    "text": "For PO 81 we need 10 units. Warehouse has 12 on hand of which 5 are reserved. Cash limit $60. A: 1 unit per pack, $6 per pack, min 10 max 20 packs, freight $10. B: single units at $11 each, max 5, $1 shipping.",
+    "raw": {
+      "need_source": "we need 10 units",
+      "need": 10,
+      "available": 7,
+      "cash_limit": 6000,
+      "quotes": {
+        "A": [
+          1,
+          600,
+          1000,
+          10,
+          20
+        ],
+        "B": [
+          1,
+          1100,
+          100,
+          1,
+          5
+        ]
+      }
+    }
+  }
+]

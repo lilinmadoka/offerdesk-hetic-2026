@@ -1,0 +1,10 @@
+{
+  "title": "Margin · reusable stock",
+  "manual": true,
+  "text": "Buyer asks for 30 linen pouches at $4 each.\nInventory: 10 free, purchased at $2 each.\nFounder: spend up to $90, aim for 25% margin.\nAtlas: singles at $4 each, up to 20 units.\nBirch: $84 per carton of 24, one carton available.\nCove: $90 per carton of 30, one carton available.\nAll three can deliver on time with no freight fee.",
+  "raw": {
+    "need": 30, "available": 10, "cash_limit": 9000,
+    "quotes": {"Atlas":[1,400,0,1,20],"Birch":[24,8400,0,1,1],"Cove":[30,9000,0,1,1]}
+  },
+  "scenario": {"price":400,"unit_cost":200,"target":2500}
+}
