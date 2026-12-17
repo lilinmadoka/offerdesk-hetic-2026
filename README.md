@@ -7,7 +7,7 @@
 > - **Live Interactive Demo (Zero Install):** [lilinmadoka.github.io/offerdesk-hetic-2026/](https://lilinmadoka.github.io/offerdesk-hetic-2026/)
 > - **25-Order Blind Evaluation Audit:** [Offerdesk-blind.html](https://lilinmadoka.github.io/offerdesk-hetic-2026/Offerdesk-blind.html)
 > - **Human Time-Saved Report (`n = 4`):** [reports/Offerdesk-time-report.md](reports/Offerdesk-time-report.md)
-> - **Walkthrough Video (02:50 · 1080p):** [reports/Offerdesk-demo.mp4](reports/Offerdesk-demo.mp4) ([transcript](reports/Offerdesk-demo.md))
+> - **Walkthrough Video (02:50 · 1080p):** [Watch on YouTube](https://youtu.be/nIGUx_C4W6w) · [MP4](reports/Offerdesk-demo.mp4) · [transcript](reports/Offerdesk-demo.md)
 > - **Devpost Submission Write-Up:** [reports/Offerdesk-Devpost.md](reports/Offerdesk-Devpost.md)
 
 ![Offerdesk order verification workflow](docs/Offerdesk-architecture.png)
