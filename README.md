@@ -7,6 +7,7 @@
 > - **Live Interactive Demo (Zero Install):** [lilinmadoka.github.io/offerdesk-hetic-2026/](https://lilinmadoka.github.io/offerdesk-hetic-2026/)
 > - **25-Order Blind Evaluation Audit:** [Offerdesk-blind.html](https://lilinmadoka.github.io/offerdesk-hetic-2026/Offerdesk-blind.html)
 > - **Human Time-Saved Report (`n = 4`):** [reports/Offerdesk-time-report.md](reports/Offerdesk-time-report.md)
+> - **Walkthrough Video (02:50 · 1080p):** [reports/Offerdesk-demo.mp4](reports/Offerdesk-demo.mp4) ([transcript](reports/Offerdesk-demo.md))
 > - **Devpost Submission Write-Up:** [reports/Offerdesk-Devpost.md](reports/Offerdesk-Devpost.md)
 
 ![Offerdesk order verification workflow](docs/Offerdesk-architecture.png)
@@ -79,4 +80,4 @@ Then open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) (or `#pitch` for the 
 ## AI Disclosure
 
 - Runtime extraction uses `qwen/qwen3.8-27b` on Groq's free API tier (1 optional call per live order, reasoning off, 512-token cap, zero paid fallback). Offline replays and manual entry make zero network calls.
-- Coding assistants helped with implementation, synthetic evaluation cases, browser verification, and documentation. Deterministic Python and browser JavaScript perform all financial calculations.
+- Coding assistants (OpenAI Codex and Factory Droid) helped with implementation, synthetic evaluation cases, browser verification, and documentation. Deterministic Python and browser JavaScript perform all financial calculations. The walkthrough video (`reports/Offerdesk-demo.mp4`) uses Microsoft Azure Neural TTS (`en-US-AndrewNeural`) narration.

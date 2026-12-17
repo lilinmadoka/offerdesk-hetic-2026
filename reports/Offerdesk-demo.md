@@ -1,62 +1,62 @@
-# Offerdesk | English demo script
+# Offerdesk | English demo script (02:50 · 1080p)
 
-Fictional wholesale orders. Product screens captured from the offline v28 replay. The narration is synthetic. No customer approval, order or message is sent.
+Fictional wholesale orders. Product screens captured at 1920×1080 from the offline v30 browser showcase (`Offerdesk-Interactive-Demo.html`), the local Python server (`app.py`), and the frozen 25-order blind evaluation report (`Offerdesk-blind.html`). Narration synthesized with Microsoft Azure Neural TTS (`en-US-AndrewNeural`) and assembled with FFmpeg. No customer approval, order, or message is sent.
 
 ## Business context (who is who)
 
-- **The user**: Founder of a 1 to 3 person physical-goods studio / small wholesale distributor operating without an ERP or purchasing team.
+- **The user**: Founder of a 1 to 3 person physical-goods studio or small wholesale distributor operating without an ERP or purchasing team.
 - **The customer**: *River Market*, a local retail shop opening Friday morning that needs 84 ceramic cups in time for launch.
-- **The upstream suppliers**: *Orchard* (cartons of 12), *Flint* (singles), and *Sage* (cheapest per pack, but only promises Friday dispatch rather than Friday-morning arrival).
-- **The founder's dilemma**: After deducting reserved inventory, you must front cash (up to a $171 cash cap) to buy the remaining cups from suppliers and decide whether the deal is feasible and profitable before replying to the buyer.
+- **The upstream suppliers**: *Orchard Ceramics* (cartons of 12), *Flint Goods* (singles), and *Sage Wholesale* (cheapest per carton, but only promises Friday dispatch rather than Friday-morning arrival).
+- **The founder's dilemma**: After subtracting reserved stock, you must front cash (up to a $171 cash cap) to buy the remaining cups from suppliers and decide whether the deal is feasible and profitable before replying to the buyer.
 
-## 00:00  The order
+## 00:00  The founder's dilemma
 
-A shop wants eighty-four ceramic cups by Friday morning. We have a hundred and seventy-one dollars to spend. Can we say yes?
+A supplier ships Friday. Your customer opens Friday morning. Would you accept the order? Small product studios handle urgent B2B orders without an ERP, juggling reserved stock, cartons, freight, and cash caps.
 
-## 00:08  Source documents
+## 00:14  One order, three traps
 
-Open the order file. Offerdesk reads the buyer email, the stock sheet, and three offers. This demo replays a saved extraction from the free Groq API.
+River Market needs eighty-four ceramic cups before Friday opening at three dollars forty each. The warehouse has thirty-four cups with eight reserved, a hundred-seventy-one-dollar cap, and three supplier quotes.
 
-## 00:18  Inventory
+## 00:26  Cited AI extraction
 
-Click the stock reference. We have thirty-four cups, but eight belong to another customer. That leaves twenty-six available, so we need fifty-eight more.
+One bounded free-tier model call extracts structured terms with clickable citations. Clicking shelf stock spotlights the exact warehouse line: twenty-six free cups, leaving fifty-eight to buy.
 
-## 00:28  Delivery
+## 00:37  Catching the late quote
 
-Sage has a tempting price. But look at the delivery column. They only promise to ship on Friday. We need the cups by Friday morning, so we leave Sage out.
+Before any math runs, guardrails catch hidden clauses. Sage Wholesale looks cheapest at twenty-one dollars a carton, but only promises Friday dispatch, not morning arrival. Offerdesk excludes it automatically.
 
-## 00:38  Supply risk
+## 00:50  Cash fits. Margin doesn't.
 
-What if Flint drops out? Remove that offer. Even buying every available carton from Orchard would leave us ten cups short.
+Our local integer-cent solver finds the cheapest valid split: four Orchard cartons plus ten Flint singles for a hundred sixty-eight dollars including freight. Cash fits, but margin is twenty-two point nine seven percent, below our twenty-five percent goal.
 
-## 00:46  Purchase plan
+## 01:05  Zero-token counteroffer
 
-Restore Flint. The local solver checks whole packs and charges each supplier's fee once. Four cartons and ten singles cost a hundred and sixty-eight dollars. We have three dollars left.
+One click tests three dollars fifty per cup with no second AI call. Margin climbs to twenty-five point one seven percent and profit hits seventy-four dollars on the exact same purchase split.
 
-## 00:57  Founder inputs
+## 01:16  Founder makes the call
 
-Cash alone can be misleading. At our proposed price of three dollars and forty cents, the existing stock adds fifty-two dollars to our costs. Our estimated margin falls short of the twenty-five percent target.
+Offerdesk never sends messages or places orders automatically. Approval stays locked until the founder verifies the numbers, picks a decision, and exports a clean note for the buyer and warehouse.
 
-## 01:10  Counteroffer
+## 01:28  Refusing to guess
 
-I can try three fifty per cup. The profit estimate rises to seventy-four dollars before overhead and taxes. The purchasing plan stays the same. No second model request.
+When two warehouse sheets disagree, twelve free totes versus twenty-eight, Offerdesk blocks approval instead of guessing, compares both outcomes, and solves the exact break-even count: confirm at least twenty-five free totes.
 
-## 01:22  Human checkpoint
+## 01:41  Safe partial delivery
 
-The new price works on paper. I still need the buyer to accept it, and both suppliers to confirm arrival. I check my assumptions and choose to ask for clarification.
+If only twelve totes are on the shelf, one click computes the largest affordable partial delivery: nineteen totes for twenty-eight dollars, keeping spend inside the thirty-dollar cap.
 
-## 01:32  Decision record
+## 01:51  Price any custom order
 
-I save the evidence, the calculation, and my open questions in a local note. Offerdesk has sent no messages and placed no orders.
+Founders can also price any custom order completely offline. Enter stock, cash cap, and up to three quotes, and Offerdesk flags loss-making orders, credits reusable carton surplus, and exports a summary.
 
-## 01:41  Conflicting records
+## 02:04  Zero-dependency engine
 
-Here is a second order. Two stock reports disagree. Offerdesk leaves stock blank. The founder can see exactly which count would change the answer.
+Behind the browser showcase runs a complete local Python app using only the standard library: zero paid services, built-in offline replays, and one optional free Groq extraction for live orders.
 
-## 01:50  Negotiation
+## 02:16  24/25 vs 2/25 & 0/25
 
-Suppose the lower count is right. We can buy seven more units for twenty-eight dollars. Compare a smaller order of nineteen against the original thirty-two under both stock counts.
+In a frozen blind benchmark of twenty-five complex orders on the same free Qwen model, direct prompting solved two, a general tool agent solved zero with five wrong approvals, and Offerdesk solved twenty-four complete plans, all twenty-five decisions, and zero wrong approvals.
 
-## 02:01  Decision boundary
+## 02:33  74.3% faster. Zero errors.
 
-The original order stays on hold. Ask the warehouse to verify stock, then ask the buyer about a smaller delivery. Only the founder can decide what to offer.
+In our four-participant human pilot, manual review scored four of eight with two wrong approvals. With Offerdesk, participants hit eight of eight, zero wrong approvals, and saved seventy-four point three percent of review time. Try Offerdesk live in your browser.
